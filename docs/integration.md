@@ -17,3 +17,11 @@ References: [hackathon and track](https://www.hackquest.io/hackathons/BNB-Privac
 5. Publish the deployment manifest, run instructions, test evidence and known limitations.
 
 At this stage, only the repository structure is ready. No deployed Ppay contract or successful payment is claimed.
+
+## Preflight result
+
+Read-only checks on 31 December 2026 confirmed chain ID 97 and code at the wrapper, underlying token, ACL, KMS verifier, input verifier and coprocessor addresses. Both tokens use six decimals. The wrapper's underlying address matches USDCMock and its confidential balance and operator calls respond.
+
+The local FHE probe compiles with Solidity 0.8.28 (Cancun), using the pinned Zama Solidity configuration, and verified the authorized and rejected user decryption paths and the exact public boolean proof. This uses the local FHE test backend, not evidence of a live transaction.
+
+Run `npm ci`, `npm run preflight`, `npm run compile` and `npm test`. With a funded dedicated testnet wallet, run `node --env-file=/path/to/testnet.env scripts/probe-testnet.mjs` from the repository root. Never use a mainnet key.
