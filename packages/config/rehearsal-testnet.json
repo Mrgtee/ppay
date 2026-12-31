@@ -1,0 +1,117 @@
+{
+  "chainId": 97,
+  "escrow": "0x8E2eBBD406127B76FfE61bb2624a2d536a5697FE",
+  "token": "0xbD875FBC6048461f703691793049Da082CeF9e78",
+  "payer": "0xDE07cc401609Ea391019d0A6F31d19BD3bFf5b35",
+  "transactions": [
+    {
+      "label": "Fund recipient test gas",
+      "hash": "0xb178d0cbda79db35e81480d04492f8abae8e237248956e641f8f65dae762e781",
+      "block": 151600075,
+      "gas": "21000"
+    },
+    {
+      "label": "Fund recipient test gas",
+      "hash": "0x7ad6a127d6c20f7f46ab770acef747eca914d44a2f5f4c177e40d9cec011b233",
+      "block": 151600087,
+      "gas": "21000"
+    },
+    {
+      "label": "Mint mock USDC",
+      "hash": "0x1a37b02f29d10dca36f6b70c02f5e326a15e4792e4515b20f0f4afed0d82324d",
+      "block": 151600099,
+      "gas": "52575"
+    },
+    {
+      "label": "Shield 20 mock USDC",
+      "hash": "0xeb0f2176c93414e89c5d8094277ce1c6f8110092ec4128e64b4bdd2ed9fa8990",
+      "block": 151600124,
+      "gas": "374961"
+    },
+    {
+      "label": "Approve escrow operator",
+      "hash": "0x5b4a320fea0df440bb9bf1df4614e0e5161d67bd1aaadf1678c6b0000705b3d8",
+      "block": 151600137,
+      "gas": "51210"
+    },
+    {
+      "label": "Fund three-payment batch",
+      "hash": "0x2bbf28a6cd76083a7034ebd18147273a1fb60bb02e11af56657b1b9896852281",
+      "block": 151600166,
+      "gas": "1823703"
+    },
+    {
+      "label": "Verify batch funding",
+      "hash": "0x94b3468daf9048cbee7984d1440fd1cf915ccc7f265f969a9b646eaa0649b9f0",
+      "block": 151600191,
+      "gas": "372737"
+    },
+    {
+      "label": "Claim payment 1",
+      "hash": "0x3073ef870b996c38c1bea87ba6b1a11b01420589771ca3c47e54e6b3694d64f0",
+      "block": 151600211,
+      "gas": "733491"
+    },
+    {
+      "label": "Verify claim 1",
+      "hash": "0xc656222324a19037e84ed79d73acd11449b2753800c357c549a0301fe74ca683",
+      "block": 151600235,
+      "gas": "375276"
+    },
+    {
+      "label": "Claim payment 0",
+      "hash": "0x825a0fbc06cfeef25a9c2cab1214ff9fe63607e1480794ad20b96b3928c22d50",
+      "block": 151600255,
+      "gas": "733503"
+    },
+    {
+      "label": "Verify claim 0",
+      "hash": "0xe06ac6e90d77260cf9a1adc40f8bd39e12c56e90b7d394ff8d5a21de68364297",
+      "block": 151600279,
+      "gas": "375264"
+    },
+    {
+      "label": "Recover expired payment",
+      "hash": "0x74077872d2b655d424cad830c65c054a141b46ef0f04743267250a569853a19e",
+      "block": 151600555,
+      "gas": "677386"
+    },
+    {
+      "label": "Verify expired recovery",
+      "hash": "0xa326c0fa4e3abf6f737962264561a28bbf8e7b9102dd939e7903572af2fa9889",
+      "block": 151600578,
+      "gas": "375223"
+    }
+  ],
+  "checks": {
+    "funding": true,
+    "authorized": true,
+    "crossRecipientDenied": true,
+    "allPassed": true
+  },
+  "payments": [
+    {
+      "id": "0x9bce30b8cbb92dcc7f609b611d0b718a5e70d658079aa9de7fb1ff2de1b2887a",
+      "syntheticAmount": "1200000",
+      "authority": "0x85F8E1C54Ddf31292AFC40A0dddc8f77CA08B3Ad",
+      "claimed": true,
+      "recipient": "0x38aF467a21Dc7F9E2d1Cf2Df0a8DAC04faAC4b3C",
+      "repeatRejected": true
+    },
+    {
+      "id": "0xea050c725f506588650d380747012c81e1df1f70d4ce4ae276ec40abbe3044e7",
+      "syntheticAmount": "2500000",
+      "authority": "0xa6b41a1871dEcab86e05Cc4c26bA9Fe138987079",
+      "claimed": true,
+      "recipient": "0x603D93B42e7B584d5d086A2A253873e902beC2C4",
+      "repeatRejected": true
+    },
+    {
+      "id": "0x22ea6b8622099bf3b1eca91f70ea03687b6dbed527903a4369dd05558cda54c2",
+      "syntheticAmount": "3700000",
+      "authority": "0xD4a349d0EEfb6962569f9954E4F90b24247c7bB4",
+      "recovered": true
+    }
+  ],
+  "batch": "0xf299ead94e9f85f908b3eb4e1c8cb64a77a6e24f847c316d6b622b03a91f5907"
+}

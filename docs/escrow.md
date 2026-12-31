@@ -19,3 +19,9 @@ Payment: Active → Claiming → Claimed or ClaimIncomplete. At expiry the payer
 The local test-only token models confidential transfers that can return zero or partial values. It is not a product token and rejects deployment outside the local network. Tests cover independent claims, decryption isolation, wrong signatures, stale attempts, forged boolean proofs, insufficient funding, partial refund and settlement retries, expiry and duplicate authorities/salts.
 
 Real BSC execution and performance must still be verified against cUSDCMock. The escrow trusts that the immutable official ERC-7984 token returns the actual transferred amount and authorizes the result for the caller. The local test backend does not establish real-network confidentiality or gas bounds.
+
+## Live escrow rehearsal
+
+The escrow deployed to [BSC testnet](https://testnet.bscscan.com/address/0x8E2eBBD406127B76FfE61bb2624a2d536a5697FE). The rehearsal used synthetic amounts of 1.20, 2.50 and 3.70 cUSDCMock. Funding and both independent claims were verified, cross-recipient decryption was rejected, repeat claims were rejected and the third payment was recovered after expiry. The three-row funding consumed 1,823,703 gas (before the separate proof transaction).
+
+Full transaction hashes, observed gas, payment IDs and checks: [rehearsal manifest](../packages/config/rehearsal-testnet.json). Synthetic values are documented intentionally; actual payment call data contains ciphertext handles rather than these clear values.
