@@ -1,0 +1,12 @@
+{
+  "service": "Sourcify",
+  "chainId": 97,
+  "address": "0x8E2eBBD406127B76FfE61bb2624a2d536a5697FE",
+  "match": "exact_match",
+  "creationMatch": "exact_match",
+  "runtimeMatch": "exact_match",
+  "verifiedAt": "2026-12-31T02:05:07Z",
+  "matchId": "64503232",
+  "verificationId": "5a222abb-2210-4284-a9bb-d6d8ec8f8797",
+  "url": "https://repo.sourcify.dev/97/0x8E2eBBD406127B76FfE61bb2624a2d536a5697FE"
+}

@@ -25,3 +25,5 @@ Real BSC execution and performance must still be verified against cUSDCMock. The
 The escrow deployed to [BSC testnet](https://testnet.bscscan.com/address/0x8E2eBBD406127B76FfE61bb2624a2d536a5697FE). The rehearsal used synthetic amounts of 1.20, 2.50 and 3.70 cUSDCMock. Funding and both independent claims were verified, cross-recipient decryption was rejected, repeat claims were rejected and the third payment was recovered after expiry. The three-row funding consumed 1,823,703 gas (before the separate proof transaction).
 
 Full transaction hashes, observed gas, payment IDs and checks: [rehearsal manifest](../packages/config/rehearsal-testnet.json). Synthetic values are documented intentionally; actual payment call data contains ciphertext handles rather than these clear values.
+
+Sourcify independently recompiled the submitted escrow and confirmed an exact match for both creation and runtime bytecode. [Verified source and compiler settings](https://repo.sourcify.dev/97/0x8E2eBBD406127B76FfE61bb2624a2d536a5697FE) · [Verification manifest](../packages/config/source-verification.json).
