@@ -25,3 +25,14 @@ Read-only checks on 31 December 2026 confirmed chain ID 97 and code at the wrapp
 The local FHE probe compiles with Solidity 0.8.28 (Cancun), using the pinned Zama Solidity configuration, and verified the authorized and rejected user decryption paths and the exact public boolean proof. This uses the local FHE test backend, not evidence of a live transaction.
 
 Run `npm ci`, `npm run preflight`, `npm run compile` and `npm test`. With a funded dedicated testnet wallet, run `node --env-file=/path/to/testnet.env scripts/probe-testnet.mjs` from the repository root. Never use a mainnet key.
+
+## Real FHE probe on BSC testnet
+
+The isolated no-custody probe was deployed and tested on 31 December. The official SDK encrypted a synthetic amount, an independent ephemeral link authority decrypted its own value, and an unrelated wallet received `NotEntitledError`. The public boolean proof was finalized by the real onchain KMS verifier.
+
+- Probe: [0x7B2Ab357911827E6711f180F0794560ddbb103e3](https://testnet.bscscan.com/address/0x7B2Ab357911827E6711f180F0794560ddbb103e3)
+- [Deploy](https://testnet.bscscan.com/tx/0xa8be663f20a3b9355b3fc17eb915b704af1429cca4fbc7ede24fb66749388e14)
+- [Encrypted input](https://testnet.bscscan.com/tx/0xf77cf5bfc9666545d126cf4fc07f29692100696a90ca54cfbf47af05b2c34579)
+- [Proof finalization](https://testnet.bscscan.com/tx/0x709d4ec4372ae6e762e0eaf7e3529ec04224d3d34907ceb6627f22ddcdd14dd9)
+
+This verifies the integration primitives. The payment escrow and actual confidential transfers have a separate deployment and test gate.
