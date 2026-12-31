@@ -6,14 +6,17 @@ export default function Home() {
     <LandingMotion>
       <section className="landing-hero">
         <div className="landing-inner hero">
-          <div className="hero-copy">
+          <div className="hero-copy" data-reveal="hero">
             <div className="hero-kicker">
               <span className="status-dot" /> Confidential payments on BNB Chain
             </div>
             <h1>
-              Pay anyone.
-              <br />
-              <span>Privately.</span>
+              <span className="headline-line">
+                <span>Pay anyone</span>
+              </span>{" "}
+              <span className="headline-line accent-line">
+                <span>privately</span>
+              </span>
             </h1>
             <p>
               Send stablecoins with a link. No need to ask for a wallet address
@@ -59,7 +62,7 @@ export default function Home() {
             <div className="scene-card scene-card-bottom">
               <img src="/brand/mark.svg" alt="" className="scene-mark" />
               <div>
-                <strong>One link. One recipient.</strong>
+                <strong>One link per recipient</strong>
                 <span>Share it with the person you pay.</span>
               </div>
             </div>
@@ -68,11 +71,9 @@ export default function Home() {
         </div>
       </section>
       <div className="landing-band">
-        <div className="landing-inner band-copy">
-          <span>For team payouts, gifts and reimbursements.</span>
-          <span>
-            One payment or a whole batch. <strong>You decide.</strong>
-          </span>
+        <div className="landing-inner band-copy" data-reveal>
+          <span>For team payouts, gifts and reimbursements</span>
+          <span>One payment or a whole batch</span>
         </div>
       </div>
       <section className="landing-section how-section" id="how-it-works">
@@ -82,8 +83,12 @@ export default function Home() {
               <span>01</span> How it works
             </span>
             <h2>
-              From your wallet
-              <br className="desktop-break" /> to theirs.
+              <span className="headline-line">
+                <span>From your wallet</span>
+              </span>{" "}
+              <span className="headline-line">
+                <span>to theirs</span>
+              </span>
             </h2>
             <p>
               Three steps, whether you are paying one person or a whole team.
@@ -151,9 +156,12 @@ export default function Home() {
               <span>02</span> Privacy, explained
             </span>
             <h2>
-              Hide the amount.
-              <br />
-              Keep the proof.
+              <span className="headline-line">
+                <span>Private amounts,</span>
+              </span>{" "}
+              <span className="headline-line">
+                <span>public proof</span>
+              </span>
             </h2>
             <p>
               With Zama's fully homomorphic encryption, Ppay verifies payments
@@ -185,9 +193,9 @@ export default function Home() {
               <span>03</span> Try Ppay
             </span>
             <h2>
-              Ready to send
-              <br />
-              your first link?
+              <span className="headline-line">
+                <span>Send your first link</span>
+              </span>
             </h2>
             <p>
               Try the full payment flow on BNB Smart Chain testnet. Test tokens

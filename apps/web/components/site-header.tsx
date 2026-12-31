@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ThemeSelect } from "./theme-provider";
+import { useEffect, useState } from "react";
 
 const appLinks = [
   { href: "/send", label: "Send" },
@@ -15,18 +15,60 @@ export function SiteHeader() {
   const pathname = usePathname();
   const landing = pathname === "/";
   const claim = pathname.startsWith("/claim/");
+  const [hidden, setHidden] = useState(false);
+
+  useEffect(() => {
+    let previous = Math.max(0, window.scrollY);
+    let direction = 0;
+    let distance = 0;
+    let frame = 0;
+    setHidden(false);
+
+    function update() {
+      frame = 0;
+      const current = Math.max(0, window.scrollY);
+      const delta = current - previous;
+      previous = current;
+      // The requested direction is deliberate: hide on upward travel, show
+      // on downward travel. Keep navigation available at the very top.
+      if (current <= 32) {
+        distance = 0;
+        setHidden(false);
+        return;
+      }
+      if (Math.abs(delta) < 1) return;
+      const nextDirection = Math.sign(delta);
+      if (nextDirection !== direction) {
+        direction = nextDirection;
+        distance = 0;
+      }
+      distance += Math.abs(delta);
+      if (distance >= 12) {
+        setHidden(direction < 0);
+        distance = 0;
+      }
+    }
+
+    function onScroll() {
+      if (!frame) frame = requestAnimationFrame(update);
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, [pathname]);
   return (
     <header
-      className={"site-header " + (landing ? "marketing-header" : "app-header")}
+      className={
+        "site-header " +
+        (landing ? "marketing-header" : "app-header") +
+        (hidden ? " header-hidden" : "")
+      }
     >
       <div className="nav-wrap">
         <Link href="/" aria-label="Ppay home" className="brand-link">
-          <img src="/brand/logo.svg" className="logo logo-light" alt="Ppay" />
-          <img
-            src="/brand/logo-white.svg"
-            className="logo logo-dark"
-            alt="Ppay"
-          />
+          <img src="/brand/logo.svg" className="logo" alt="Ppay" />
         </Link>
         {landing ? (
           <nav aria-label="Main navigation" className="marketing-nav">
@@ -47,7 +89,6 @@ export function SiteHeader() {
           </nav>
         )}
         <div className="nav-actions">
-          <ThemeSelect />
           {landing ? (
             <Link href="/send" className="nav-cta">
               Open app <span aria-hidden="true">↗</span>
