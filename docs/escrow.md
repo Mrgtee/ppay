@@ -18,7 +18,7 @@ Payment: Active → Claiming → Claimed or ClaimIncomplete. At expiry the payer
 
 The local test-only token models confidential transfers that can return zero or partial values. It is not a product token and rejects deployment outside the local network. Tests cover independent claims, decryption isolation, wrong signatures, stale attempts, forged boolean proofs, insufficient funding, partial refund and settlement retries, expiry and duplicate authorities/salts.
 
-Real BSC execution and performance must still be verified against cUSDCMock. The escrow trusts that the immutable official ERC-7984 token returns the actual transferred amount and authorizes the result for the caller. The local test backend does not establish real-network confidentiality or gas bounds.
+Real BSC execution against cUSDCMock was verified separately in the rehearsal below. Five- and ten-row funding estimates are not executed batch tests. The escrow trusts that the immutable official ERC-7984 token returns the actual transferred amount and authorizes the result for the caller. The local test backend alone does not establish real-network confidentiality or gas bounds. See the [Zama trust model](https://docs.zama.org/protocol/protocol/overview/coprocessor) and [KMS](https://docs.zama.org/protocol/protocol/overview/kms). The host chain verifies permissions and signed results; the underlying FHE operations take place in Zama’s coprocessors.
 
 ## Live escrow rehearsal
 

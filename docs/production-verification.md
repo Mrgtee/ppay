@@ -4,7 +4,9 @@
 
 Public URL: [ppay-blond.vercel.app](https://ppay-blond.vercel.app)
 
-Deployed Git revision: `3de4901c3447f4f5282a0a4629086596808b703c`. Vercel completed the production build on Node 24. All six public routes returned 200 without login and all seven browser tests passed at mobile, tablet and desktop widths. [GitHub Checks](https://github.com/Mrgtee/ppay/actions/runs/52885430996) also passed for this revision.
+Revision used for the original two public payment rehearsals: `3de4901c3447f4f5282a0a4629086596808b703c`. Vercel completed the production build on Node 24. All six public routes returned 200 without login and all seven browser tests passed at mobile, tablet and desktop widths. [GitHub Checks](https://github.com/Mrgtee/ppay/actions/runs/52885430996) also passed for this revision.
+
+The later UI refinements preserve the same escrow and test asset. The [README](../README.md) links the current application and its complete reproduction instructions.
 
 ## Independent end-to-end tests
 
@@ -35,6 +37,24 @@ Anyone can look up the public payment IDs without connecting a wallet in [Activi
 - Protected: `0xc4bd86f8853dfb0e0709f2ed49f7292b7aceeb48ddf6c5744fee8662cc07861b`
 
 Amounts stay hidden from visitors who do not have decryption permission. These settled IDs are public evidence, not spendable links. The private link keys and unlock codes are not included.
+
+## Additional wallet verification
+
+- [RainbowKit wallet picker and real BSC sender/recipient rehearsal](../packages/config/browser-wallet-picker-testnet.json)
+- [Independent WalletConnect pairing and authorized decryption](../packages/config/walletconnect-testnet.json)
+- [Earlier local-origin standard](../packages/config/browser-testnet.json) and [protected](../packages/config/browser-protected-testnet.json) payment reports
+
+The wallet relay check verifies pairing and decryption, not every wallet's network support. The recorded browser tests are independent of contract unit tests.
+
+## Recipient withdrawal
+
+A separate local-origin browser rehearsal used a dedicated receiving wallet to withdraw 0.05 mock cUSDC. The UI required acknowledgement that conversion would reveal the amount. The finalization prompt was interrupted, the pending request hash survived a reload, and the app recognized completion when the same request was resumed.
+
+The initial test harness expected both transactions to be submitted by the recipient, but another account finalized the request. Independent chain reads matched the request ID in both events and verified the ordinary mock USDC balance increased by exactly 50,000 base units (0.05). The harness now checks the matching finalization event regardless of the submitting account. Its read-only replay mode also passed against the recorded request, displayed the correct finalization link and submitted no new transaction. The final local browser regression suite passed all 14 checks with the real public payment lookup enabled.
+
+- [Request](https://testnet.bscscan.com/tx/0x5ab5d9ab62e463c8bcd3013efb09fa278ce3fb822d0591baa20b2c91aea419b1)
+- [Finalization](https://testnet.bscscan.com/tx/0xf9ade0636854720ac16b40d3eb907c569db3309669e92ff0e67e3724b07ffb9f)
+- [Withdrawal report](../packages/config/browser-withdrawal-testnet.json)
 
 ## Reproduce checks
 

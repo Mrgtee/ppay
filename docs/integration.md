@@ -1,14 +1,14 @@
 # Network and asset
 
 - BNB Smart Chain testnet, chain ID 97.
-- Target asset: cUSDCMock, `0xbD875FBC6048461f703691793049Da082CeF9e78`.
-- Target ordinary token: mock USDC, `0xf468c93b4f9c5fc72698d0674b7c5c61ced124dc`.
+- Confidential asset: cUSDCMock, `0xbD875FBC6048461f703691793049Da082CeF9e78`.
+- Underlying ordinary token: mock USDC, `0xf468c93b4f9c5fc72698d0674b7c5c61ced124dc`.
 
-These are the test assets from the hackathon brief. The integration must verify the deployed code, token ABI and encrypted transfer behavior before using the asset. The testnet is the only network configured for this build.
+These are the test assets from the hackathon brief. The deployed code, token ABI and encrypted transfer behavior were verified before deploying the payment escrow. The testnet is the only network configured for this build.
 
 References: [hackathon and track](https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon), [Zama documentation](https://docs.zama.org/protocol), [ERC-7984 confidential contracts](https://docs.openzeppelin.com/confidential-contracts/token).
 
-## Release gates
+## Completed testnet release gates
 
 1. Real network preflight: confirm the chain, token, FHE input and signed public result.
 2. Escrow tests: valid funding, insufficient balance, independent claims, expiry recovery, replay protection and restricted decryption.
@@ -16,7 +16,7 @@ References: [hackathon and track](https://www.hackquest.io/hackathons/BNB-Privac
 4. Web flow and mobile accessibility; verify that claim secrets never leave the browser.
 5. Publish the deployment manifest, run instructions, test evidence and known limitations.
 
-At this stage, only the repository structure is ready. No deployed Ppay contract or successful payment is claimed.
+All five gates have been exercised on testnet. The escrow is deployed, source-verified and publicly usable. See the [escrow rehearsal](escrow.md), [browser verification](production-verification.md) and [README](../README.md#testnet-evidence). These checks do not establish mainnet readiness.
 
 ## Preflight result
 
@@ -35,4 +35,4 @@ The isolated no-custody probe was deployed and tested on 31 December. The offici
 - [Encrypted input](https://testnet.bscscan.com/tx/0xf77cf5bfc9666545d126cf4fc07f29692100696a90ca54cfbf47af05b2c34579)
 - [Proof finalization](https://testnet.bscscan.com/tx/0x709d4ec4372ae6e762e0eaf7e3529ec04224d3d34907ceb6627f22ddcdd14dd9)
 
-This verifies the integration primitives. The payment escrow and actual confidential transfers have a separate deployment and test gate.
+This verifies the integration primitives. The [separate escrow deployment and confidential payment rehearsal](escrow.md#live-escrow-rehearsal) verify actual transfers using the confidential token.
