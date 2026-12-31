@@ -14,3 +14,7 @@ types/
 *.log
 .DS_Store
 .vercel/
+*.tsbuildinfo
+next-env.d.ts
+test-results/
+playwright-report/

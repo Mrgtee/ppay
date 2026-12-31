@@ -2,11 +2,28 @@
   "name": "ppay",
   "version": "0.1.0",
   "private": true,
-  "workspaces": ["packages/contracts", "apps/web"],
-  "engines": {"node": ">=22"},
+  "workspaces": [
+    "packages/contracts",
+    "apps/web"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "compile": "npm run compile -w @ppay/contracts",
     "test": "npm run test -w @ppay/contracts",
-    "preflight": "node scripts/preflight.mjs"
+    "preflight": "node scripts/preflight.mjs",
+    "dev": "npm run dev -w @ppay/web",
+    "build": "npm run build -w @ppay/web",
+    "typecheck": "npm run typecheck -w @ppay/web",
+    "sync:abi": "node scripts/sync-abi.mjs",
+    "test:links": "node --experimental-strip-types --test tests/link-crypto.test.mjs",
+    "format": "prettier --write apps/web/app apps/web/components apps/web/lib/network.ts apps/web/lib/link-crypto.ts apps/web/lib/csv.ts apps/web/next.config.ts apps/web/proxy.ts apps/web/playwright.config.ts apps/web/tests scripts tests"
+  },
+  "overrides": {
+    "ws@>=8.0.0 <8.23.2": "8.23.4"
+  },
+  "devDependencies": {
+    "prettier": "3.10.3"
   }
 }
