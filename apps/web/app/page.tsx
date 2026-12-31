@@ -72,7 +72,7 @@ export default function Home() {
       </section>
       <div className="landing-band">
         <div className="landing-inner band-copy" data-reveal>
-          <span>For team payouts, gifts and reimbursements</span>
+          <span>For contributor payments, reimbursements and gifts</span>
           <span>One payment or a whole batch</span>
         </div>
       </div>
@@ -91,7 +91,9 @@ export default function Home() {
               </span>
             </h2>
             <p>
-              Three steps, whether you are paying one person or a whole team.
+              Pay contributors at different rates without handing everyone a
+              public pay record. Create a separate link for each person, even if
+              you do not know their wallet address yet.
             </p>
             <Link href="/send" className="button primary">
               Start a payment <span aria-hidden="true">↗</span>
@@ -164,9 +166,10 @@ export default function Home() {
               </span>
             </h2>
             <p>
-              With Zama's fully homomorphic encryption, Ppay verifies payments
-              without publishing their amounts onchain. Only authorized parties
-              can reveal the amount.
+              Zama encrypts the amounts in your browser. The contract can add
+              them together, check funding and settle payments without revealing
+              the numbers. The sender can reveal each allocation; a link holder
+              can reveal only their own payment.
             </p>
             <div className="privacy-facts">
               <div>
@@ -176,12 +179,13 @@ export default function Home() {
               <div>
                 <strong>Public</strong>
                 <span>
-                  Wallet addresses, fees, timing and settlement status.
+                  Wallet addresses, fees, timing, batch size and settlement
+                  status.
                 </span>
               </div>
             </div>
             <Link href="/help" className="hero-text-link">
-              Read the privacy guide <span aria-hidden="true">↗</span>
+              See who can reveal an amount <span aria-hidden="true">↗</span>
             </Link>
           </div>
         </div>

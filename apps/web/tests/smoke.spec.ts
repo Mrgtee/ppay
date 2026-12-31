@@ -339,3 +339,74 @@ test("landing headings reveal when scrolling and the light wallet picker opens",
     ).toBeVisible();
   }
 });
+
+test("public proof lookup shows settlement without revealing a payment amount", async ({
+  page,
+}) => {
+  const { encodeFunctionResult, toFunctionSelector } = await import("viem");
+  const { escrowAbi } = await import("../lib/escrow-abi");
+  const id =
+    "0x854e27d92ff9915b5cc742a99cedcab48c4adbe13a2eb65caddf32ea7bf30ac4";
+  // CI is deterministic. Set PPAY_LIVE_PROOF=1 to read the actual verified
+  // payment from BSC testnet instead of the synthetic RPC response.
+  if (process.env.PPAY_LIVE_PROOF !== "1") {
+    const batchId = ("0x" + "11".repeat(32)) as `0x${string}`;
+    const handle = ("0x" + "22".repeat(32)) as `0x${string}`;
+    const sender = "0x1111111111111111111111111111111111111111";
+    const receiver = "0x2222222222222222222222222222222222222222";
+    const paymentSelector = toFunctionSelector("getPayment(bytes32)");
+    const batchSelector = toFunctionSelector("getBatch(bytes32)");
+    await page.route("https://bsc-testnet.bnbchain.org/**", async (route) => {
+      const rpc = route.request().postDataJSON();
+      const selector = rpc?.params?.[0]?.data?.slice(0, 10);
+      if (
+        rpc?.method !== "eth_call" ||
+        ![paymentSelector, batchSelector].includes(selector)
+      ) {
+        return route.continue();
+      }
+      const result =
+        selector === paymentSelector
+          ? encodeFunctionResult({
+              abi: escrowAbi,
+              functionName: "getPayment",
+              result: [
+                batchId,
+                receiver,
+                receiver,
+                4,
+                handle,
+                handle,
+                handle,
+                handle,
+                1,
+              ],
+            })
+          : encodeFunctionResult({
+              abi: escrowAbi,
+              functionName: "getBatch",
+              result: [sender, 1893456000n, 1, 2, handle, handle, 1, handle],
+            });
+      await route.fulfill({
+        json: { jsonrpc: "2.0", id: rpc.id, result },
+        headers: { "access-control-allow-origin": "*" },
+      });
+    });
+  }
+  await page.goto("/help");
+  await page.getByRole("link", { name: "Inspect a verified payment" }).click();
+  await expect(page.getByLabel("Look up batch or payment ID")).toHaveValue(id);
+  await page.getByRole("button", { name: "Look up", exact: true }).click();
+  await expect(
+    page.locator(".record").getByText("Claimed", { exact: true }),
+  ).toBeVisible({ timeout: 30000 });
+  await expect(
+    page.locator(".record").getByText("Amount hidden"),
+  ).toBeVisible();
+  await expect(page.getByRole("button", { name: "Reveal amount" })).toHaveCount(
+    0,
+  );
+  await expect(
+    page.getByRole("button", { name: "Download signed receipt" }),
+  ).toHaveCount(0);
+});

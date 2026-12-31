@@ -58,9 +58,7 @@ export const claimTypes = {
 
 export function requireEscrow(): Address {
   if (!ESCROW)
-    throw Error(
-      "Ppay’s escrow is not deployed yet. Deployment information will appear here.",
-    );
+    throw Error("The testnet escrow address is not configured correctly.");
   return ESCROW;
 }
 export function amountUnits(value: string) {

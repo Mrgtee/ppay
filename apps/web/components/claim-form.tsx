@@ -258,8 +258,8 @@ export default function ClaimForm({ id }: { id: string }) {
           <span className="small">cUSDC</span>
         </div>
         <p className="muted">
-          The amount is encrypted onchain. The sender and the authorized holder
-          of this link can reveal it.
+          Zama keeps the allocation encrypted onchain. Your link can reveal only
+          this payment; no other recipient’s amount is available through it.
         </p>
         {ready && !key && !protectedFragment && payment?.[3] === 1 && (
           <Notice
@@ -303,10 +303,12 @@ export default function ClaimForm({ id }: { id: string }) {
         {matches && batch?.[3] === 2 && (
           <button
             className="button secondary full"
-            onClick={reveal}
+            onClick={() =>
+              amount === undefined ? reveal() : setAmount(undefined)
+            }
             disabled={busy}
           >
-            {amount === undefined ? "Reveal amount" : "Refresh amount"}
+            {amount === undefined ? "Reveal amount" : "Hide amount"}
           </button>
         )}
         <div className="details">

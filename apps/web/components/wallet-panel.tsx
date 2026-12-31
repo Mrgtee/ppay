@@ -44,6 +44,7 @@ export default function WalletPanel() {
       }),
       client.getBalance({ address: wallet.address }),
     ]);
+    if (!wallet.isCurrent()) return;
     setOrdinary(balance);
     setGas(formatEther(gas));
     if (reveal) {
@@ -54,7 +55,8 @@ export default function WalletPanel() {
         functionName: "confidentialBalanceOf",
         args: [wallet.address],
       });
-      setConfidential(await decryptAmount(wc, handle, TOKEN));
+      const value = await decryptAmount(wc, handle, TOKEN);
+      if (wallet.isCurrent()) setConfidential(value);
     }
   }
   async function perform(

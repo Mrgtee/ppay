@@ -8,7 +8,8 @@ export default function Help() {
           <span className="eyebrow">Help and privacy</span>
           <h1>How Ppay works</h1>
           <p>
-            A practical guide to funding, sharing and claiming payment links.
+            How to pay someone, get paid and understand what the blockchain can
+            see.
           </p>
         </div>
       </div>
@@ -49,15 +50,20 @@ export default function Help() {
         <h2>What is private?</h2>
         <ul>
           <li>
-            The payment amounts and confidential token balances are encrypted.
+            Zama encrypts each amount in the sender’s browser before it is sent
+            to the contract. The contract adds and compares encrypted values;
+            only a signed yes/no funding or settlement result becomes public.
           </li>
           <li>
-            Each link has a separate credential. Only the parties authorized for
-            an amount can decrypt it through Zama.
+            The sender can reveal the batch total and each allocation. Each link
+            has a separate key that can reveal only its own allocation. The
+            receiving wallet can reveal what it actually received; a different
+            recipient cannot decrypt that amount.
           </li>
           <li>
-            Addresses, timing, number of payments, transaction fees and success
-            or failure of funding and settlement are still public.
+            Wallet and claim-authority addresses, timing, number of payments,
+            transaction fees and funding or settlement status are public.
+            Confidential amounts do not make payments anonymous.
           </li>
           <li>
             Shielding ordinary tokens can reveal the original amount. People who
@@ -65,11 +71,35 @@ export default function Help() {
           </li>
         </ul>
         <p>
-          Ppay does not store a recipient address before the claim. The private
-          credential is processed inside the browser; it is never sent to our
-          server. Treat the link like cash. Anyone who obtains it may claim its
-          allocated payment.
+          Ppay does not need a recipient wallet address before the claim. The
+          link key is handled locally in the browser, not sent to Ppay’s server.
+          Anyone holding a standard link can claim it; a protected link also
+          needs its separate unlock code. Share links privately and send unlock
+          codes through a different channel. Notes in the links use browser
+          encryption, separate from Zama’s onchain amount encryption.
         </p>
+        <h2>See a real payment onchain</h2>
+        <p>
+          You can look up a completed testnet payment without a wallet. Its
+          status is public, but its amount remains hidden unless you have
+          permission to reveal it.
+        </p>
+        <div className="actions">
+          <Link
+            className="button secondary"
+            href="/activity?payment=0x854e27d92ff9915b5cc742a99cedcab48c4adbe13a2eb65caddf32ea7bf30ac4"
+          >
+            Inspect a verified payment
+          </Link>
+          <a
+            className="text-link"
+            target="_blank"
+            rel="noreferrer"
+            href="https://testnet.bscscan.com/tx/0x68bb26ef93294d19ca3caa45cd5d578d86cd8e1bea4808e91f86c5852cfb4634"
+          >
+            View settlement on BscScan ↗
+          </a>
+        </div>
         <h2>Download a receipt</h2>
         <p>
           The payer or receiving wallet can sign and download a receipt after

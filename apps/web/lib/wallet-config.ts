@@ -28,7 +28,7 @@ const appOrigin =
 export const walletConfig = walletConnectEnabled
   ? getDefaultConfig({
       appName: "Ppay",
-      appDescription: "Pay anyone. Privately. BNB Smart Chain testnet.",
+      appDescription: "Pay anyone privately on BNB Smart Chain testnet.",
       appUrl: appOrigin,
       appIcon: appOrigin + "/apple-touch-icon.png",
       projectId: projectId!,

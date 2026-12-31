@@ -96,7 +96,8 @@ export default function SendForm() {
         functionName: "confidentialBalanceOf",
         args: [wallet.address],
       });
-      setBalance(await decryptAmount(wc, handle, TOKEN));
+      const value = await decryptAmount(wc, handle, TOKEN);
+      if (wallet.isCurrent()) setBalance(value);
     } catch (e) {
       setError(errorText(e));
     } finally {
@@ -327,7 +328,8 @@ export default function SendForm() {
           <span className="eyebrow">Payment links</span>
           <h1>Send a payment</h1>
           <p>
-            Send to one person or a group without collecting wallet addresses.
+            Pay one person or a whole team. Each link has its own encrypted
+            amount and can be shared without collecting wallet addresses.
           </p>
         </div>
         <WalletButton busy={wallet.connecting || busy} />
@@ -523,7 +525,9 @@ export default function SendForm() {
                 {rows.length === 1 ? "link" : "links"} for{" "}
                 {total === undefined ? "—" : money(total)} cUSDC. Wallet network
                 fees are separate. Ppay may ask for a temporary operator
-                approval, funding and proof verification.
+                approval, funding and proof verification. The amounts are
+                encrypted before funding; the public proof only confirms whether
+                funding succeeded.
               </p>
               <button
                 className="button primary full"
@@ -626,7 +630,7 @@ export default function SendForm() {
             </div>
             <div className="detail">
               <span>Amount visibility</span>
-              <strong>Encrypted onchain</strong>
+              <strong>Encrypted before funding</strong>
             </div>
             <div className="detail">
               <span>Expiry</span>
@@ -646,9 +650,11 @@ export default function SendForm() {
           <button
             className="button secondary full"
             disabled={!wallet.address || busy}
-            onClick={reveal}
+            onClick={() =>
+              balance === undefined ? reveal() : setBalance(undefined)
+            }
           >
-            {balance === undefined ? "Reveal my balance" : "Refresh balance"}
+            {balance === undefined ? "Reveal my balance" : "Hide balance"}
           </button>
           <Link
             className="button secondary full"

@@ -39,11 +39,15 @@ function paymentId(batch: Hex, index: number) {
     ),
   );
 }
-export default function ActivityPanel() {
+export default function ActivityPanel({
+  initialLookup = "",
+}: {
+  initialLookup?: string;
+}) {
   const wallet = useWallet();
   const [items, setItems] = useState<Item[]>([]),
     [cursor, setCursor] = useState<bigint>(),
-    [lookup, setLookup] = useState("");
+    [lookup, setLookup] = useState(initialLookup);
   const [amounts, setAmounts] = useState<Record<string, bigint>>({});
   const [busy, setBusy] = useState(false),
     [error, setError] = useState(""),
@@ -178,12 +182,15 @@ export default function ActivityPanel() {
             : item.payment[6]
           : item.batch[4];
         const value = await decryptAmount(wc, handle, address);
-        setAmounts((prev) => ({ ...prev, [item.id]: value }));
+        if (wallet.isCurrent())
+          setAmounts((prev) => ({ ...prev, [item.id]: value }));
         return;
       }
       if (action === "receipt") {
         setMessage("Sign a receipt that includes the decrypted amount.");
         const receipt = await createReceipt(item.id, account);
+        if (!wallet.isCurrent())
+          throw Error("Wallet changed before the receipt could be downloaded.");
         const blob = new Blob([JSON.stringify(receipt, null, 2)], {
           type: "application/json",
         });
@@ -284,8 +291,8 @@ export default function ActivityPanel() {
           <span className="eyebrow">Payment history</span>
           <h1>Activity</h1>
           <p>
-            Track the payments you have sent or received, check their status,
-            and recover expired funds.
+            Track payments, verify public settlement status or recover expired
+            funds. Only an authorized wallet can reveal an amount.
           </p>
         </div>
         <WalletButton busy={wallet.connecting || busy} />
@@ -372,9 +379,21 @@ export default function ActivityPanel() {
                   <button
                     className="button secondary"
                     disabled={busy}
-                    onClick={() => act(item, "reveal")}
+                    onClick={() => {
+                      if (amounts[item.id] === undefined) {
+                        void act(item, "reveal");
+                      } else {
+                        setAmounts((previous) => {
+                          const next = { ...previous };
+                          delete next[item.id];
+                          return next;
+                        });
+                      }
+                    }}
                   >
-                    Reveal amount
+                    {amounts[item.id] === undefined
+                      ? "Reveal amount"
+                      : "Hide amount"}
                   </button>
                 )}
                 {p && (owner || locked) && (p[3] === 4 || p[3] === 7) && (
