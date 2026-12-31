@@ -1,0 +1,88 @@
+{
+  "chainId": 97,
+  "recordedOrigin": "https://ppay-blond.vercel.app",
+  "currentOrigin": "https://www.ppay.fun",
+  "video": "https://youtu.be/5LOUTOlXbMY",
+  "payments": [
+    {
+      "role": "Design",
+      "paymentId": "0x7d43b668aab22b1d09d44ffedbccc8403935f3e4e1341eb6e8af3cda27205c9f",
+      "syntheticAmount": "0.15 mock cUSDC"
+    },
+    {
+      "role": "Research",
+      "paymentId": "0x1c1488f2058a6a49f3b2435b63afdaa592cd87e17a0fea167e930d298c32a064",
+      "syntheticAmount": "0.25 mock cUSDC"
+    }
+  ],
+  "transactions": [
+    {
+      "action": "Mint mock USDC",
+      "hash": "0x92fcbf5ef327a38236491c610f9c4084cceff262dd489d3040503eb4911124d7",
+      "block": 151634349,
+      "status": "success"
+    },
+    {
+      "action": "Approve wrapper",
+      "hash": "0x6452510568ea7b5f8ad2925d27421b7f40ea4941272d539e02b141d561d18699",
+      "block": 151634361,
+      "status": "success"
+    },
+    {
+      "action": "Shield mock USDC",
+      "hash": "0x026759ab94c9a45668ef56f6605fb730a38fef43e8241315233ecd546d34279f",
+      "block": 151634376,
+      "status": "success"
+    },
+    {
+      "action": "Approve escrow operator",
+      "hash": "0xc15bc262aabc9f242726f0cd265c3b2287f5d2077fa367841fdc0af5c979fb33",
+      "block": 151634425,
+      "status": "success"
+    },
+    {
+      "action": "Fund encrypted batch",
+      "hash": "0x062ea0a29ae7394d33aef188ca1aeec12c10219ed7cd9886021eeca9ccd5dc7a",
+      "block": 151634510,
+      "status": "success"
+    },
+    {
+      "action": "Verify funding",
+      "hash": "0xf6a570a592e7a99976af2870a40df0a505545072274a1f0ab6f7fc5d45183c04",
+      "block": 151634535,
+      "status": "success"
+    },
+    {
+      "action": "Recipient A claim",
+      "hash": "0x7537fe4765ba0cb74e228504162cee29cf96c9eceb05e959362a7657678ce1f8",
+      "block": 151634598,
+      "status": "success"
+    },
+    {
+      "action": "Recipient A settlement proof",
+      "hash": "0x999e22891dfdda8775e99a912fd280b73afbcacdeab2a0cd4ded02944ea6394d",
+      "block": 151634628,
+      "status": "success"
+    },
+    {
+      "action": "Recipient B claim",
+      "hash": "0x97088a025451334a7289ded2433371565172dc9aa99a7802a76042bf9f5d7a3b",
+      "block": 151634692,
+      "status": "success"
+    },
+    {
+      "action": "Recipient B settlement proof",
+      "hash": "0xf77884710aa763577d36c5e7f685ffcc4c24debb06efa959f9ddd3b7716a0052",
+      "block": 151634717,
+      "status": "success"
+    }
+  ],
+  "checks": {
+    "publicHidden": true,
+    "withdrawalReplay": true,
+    "claimedBoth": true,
+    "senderRecipientVerified": true,
+    "allReceiptsSucceeded": true
+  },
+  "note": "All tokens are mock testnet assets. The withdrawal shown was a separate previously settled transaction, replayed without sending another transfer. No private claim credentials are included."
+}

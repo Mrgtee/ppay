@@ -2,7 +2,7 @@
 
 **Pay anyone privately**
 
-[Open Ppay](https://ppay-blond.vercel.app) · [Verified contract](https://repo.sourcify.dev/97/0x8E2eBBD406127B76FfE61bb2624a2d536a5697FE) · [Testnet evidence](#testnet-evidence)
+[Live app](https://www.ppay.fun) · [Watch the walkthrough](https://youtu.be/5LOUTOlXbMY) · [Ppay on X](https://x.com/ppaybnb) · [Verified contract](https://repo.sourcify.dev/97/0x8E2eBBD406127B76FfE61bb2624a2d536a5697FE) · [Testnet evidence](#testnet-evidence)
 
 Ppay is a payment tool for small teams that pay freelancers and other contributors in stablecoins. A team can fund several payments together and send a separate link to each person. The recipient chooses a wallet when claiming, so the sender does not need to collect wallet addresses in advance.
 
@@ -12,11 +12,11 @@ Built for the **Zama Confidential Onchain Finance** track of the BNB Chain Priva
 
 ## Try Ppay
 
-The easiest way to see the confidentiality in practice is to [inspect a completed payment in Activity](https://ppay-blond.vercel.app/activity?payment=0x854e27d92ff9915b5cc742a99cedcab48c4adbe13a2eb65caddf32ea7bf30ac4). Select **Look up**. Its status is public, but its amount is hidden. You do not need a wallet for this check.
+Watch the [2-minute walkthrough](https://youtu.be/5LOUTOlXbMY), then [inspect the first payment shown in the video](https://www.ppay.fun/activity?payment=0x7d43b668aab22b1d09d44ffedbccc8403935f3e4e1341eb6e8af3cda27205c9f). Select **Look up**. Its status is public, but its amount is hidden. You do not need a wallet for this check.
 
 To send and receive a new payment, use two different testnet wallets:
 
-1. In [Wallet](https://ppay-blond.vercel.app/wallet), connect the sender's wallet through RainbowKit or an installed wallet. Switch to BNB Smart Chain testnet (chain ID 97) and get free tBNB from a [testnet faucet](https://docs.bnbchain.org/bnb-smart-chain/developers/faucet/). Mint mock USDC and shield it into confidential cUSDC. You can reveal your balance with a wallet signature.
+1. In [Wallet](https://www.ppay.fun/wallet), connect the sender's wallet through RainbowKit or an installed wallet. Switch to BNB Smart Chain testnet (chain ID 97) and get free tBNB from a [testnet faucet](https://docs.bnbchain.org/bnb-smart-chain/developers/faucet/). Mint mock USDC and shield it into confidential cUSDC. You can reveal your balance with a wallet signature.
 2. Open **Send**. Enter an amount or choose **Multiple payments** (up to 10 links). You can also import a CSV with columns `label,amount`. Set an expiry, review the batch and fund it. Your wallet may ask for temporary token operator approval, funding and final verification.
 3. Once funding is verified, copy each link or show its QR code. For extra protection, enable an unlock code and share it separately. Keep the tab open until you have saved all the links.
 4. Open a link in a separate browser or device. Unlock it if protected, reveal the amount, connect the recipient's testnet wallet and claim. The recipient also needs tBNB for transaction fees.
@@ -76,6 +76,8 @@ See the [escrow state machine and security model](docs/escrow.md) for more detai
 | Underlying test asset | [USDCMock](https://testnet.bscscan.com/address/0xf468c93b4f9c5fc72698d0674b7c5c61ced124dc) |
 | Deployment transaction | [BscScan](https://testnet.bscscan.com/tx/0x7d451113a67679d304073014d142f9d6c542d4d082644c1fb2e468f4f05c7a52) |
 | Source | [Sourcify exact creation and runtime match](https://repo.sourcify.dev/97/0x8E2eBBD406127B76FfE61bb2624a2d536a5697FE) |
+
+The recorded walkthrough shows a batch with two different allocations (0.15 and 0.25 mock cUSDC), separate protected links, two independent recipients and the public view. All ten recorded BSC testnet transactions succeeded. The [walkthrough evidence](packages/config/browser-video-testnet.json) contains the full hashes. Verify either recipient directly: [Design payment](https://www.ppay.fun/activity?payment=0x7d43b668aab22b1d09d44ffedbccc8403935f3e4e1341eb6e8af3cda27205c9f) · [Research payment](https://www.ppay.fun/activity?payment=0x1c1488f2058a6a49f3b2435b63afdaa592cd87e17a0fea167e930d298c32a064). [Funding proof](https://testnet.bscscan.com/tx/0xf6a570a592e7a99976af2870a40df0a505545072274a1f0ab6f7fc5d45183c04) · [Design settlement](https://testnet.bscscan.com/tx/0x999e22891dfdda8775e99a912fd280b73afbcacdeab2a0cd4ded02944ea6394d) · [Research settlement](https://testnet.bscscan.com/tx/0xf77884710aa763577d36c5e7f685ffcc4c24debb06efa959f9ddd3b7716a0052). The withdrawal shown in the video is a separate existing transaction.
 
 A real three-recipient batch was funded with different synthetic amounts. Two independent recipients claimed and the third allocation was recovered after expiry. An attempted cross-recipient decryption and repeat claims were rejected.
 
