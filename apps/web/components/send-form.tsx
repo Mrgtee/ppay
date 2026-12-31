@@ -324,9 +324,11 @@ export default function SendForm() {
     <section className="workspace">
       <div className="page-head">
         <div>
-          <span className="eyebrow">PAYMENT LINKS</span>
+          <span className="eyebrow">Payment links</span>
           <h1>Send a payment</h1>
-          <p>One person or several. No recipient address needed.</p>
+          <p>
+            Send to one person or a group without collecting wallet addresses.
+          </p>
         </div>
         <WalletButton busy={wallet.connecting || busy} />
       </div>
@@ -503,8 +505,8 @@ export default function SendForm() {
             </span>
           </label>
           <p className="small muted">
-            After expiry, recover an unclaimed payment from Activity. Each link
-            is redeemable once. Keep this tab open until you've saved the links.
+            Each link can be claimed once. Save your links before closing this
+            tab. You can recover unclaimed funds in Activity after they expire.
           </p>
           <button
             className="button primary full"

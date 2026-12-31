@@ -240,7 +240,7 @@ export default function ClaimForm({ id }: { id: string }) {
     <section className="workspace narrow">
       <div className="page-head">
         <div>
-          <span className="eyebrow">PRIVATE PAYMENT</span>
+          <span className="eyebrow">Private payment</span>
           <h1>Claim your payment</h1>
         </div>
         <WalletButton busy={wallet.connecting || busy} />
@@ -249,7 +249,7 @@ export default function ClaimForm({ id }: { id: string }) {
       <div className="panel center">
         <img
           className="claim-visual"
-          src="/brand/envelope.png"
+          src="/brand/envelope.webp"
           alt="Private payment envelope"
         />
         <span className="pill">{status}</span>
@@ -258,8 +258,8 @@ export default function ClaimForm({ id }: { id: string }) {
           <span className="small">cUSDC</span>
         </div>
         <p className="muted">
-          Amounts are encrypted onchain. Only this link's holder and the sender
-          can read the allocation.
+          The amount is encrypted onchain. The sender and the authorized holder
+          of this link can reveal it.
         </p>
         {ready && !key && !protectedFragment && payment?.[3] === 1 && (
           <Notice

@@ -5,9 +5,11 @@ export default function Help() {
     <section className="workspace help-copy">
       <div className="page-head">
         <div>
-          <span className="eyebrow">A QUICK GUIDE</span>
+          <span className="eyebrow">Help and privacy</span>
           <h1>How Ppay works</h1>
-          <p>Everything you need before sending or claiming a payment.</p>
+          <p>
+            A practical guide to funding, sharing and claiming payment links.
+          </p>
         </div>
       </div>
       <div className="panel">

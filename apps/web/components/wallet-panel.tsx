@@ -123,9 +123,12 @@ export default function WalletPanel() {
     <section className="workspace">
       <div className="page-head">
         <div>
-          <span className="eyebrow">YOUR TEST WALLET</span>
+          <span className="eyebrow">Testnet wallet</span>
           <h1>Wallet</h1>
-          <p>Prepare test funds and manage your confidential token balance.</p>
+          <p>
+            Get test funds, shield them into cUSDC, and check your confidential
+            balance.
+          </p>
         </div>
         <WalletButton busy={wallet.connecting || busy} />
       </div>

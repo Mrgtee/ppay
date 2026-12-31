@@ -1,91 +1,204 @@
 import Link from "next/link";
+import { LandingMotion } from "../components/landing-motion";
 
 export default function Home() {
   return (
-    <div className="landing">
-      <section className="hero">
-        <div className="hero-copy">
-          <span className="eyebrow">
-            <span className="status-dot" /> CONFIDENTIAL PAYMENTS ON BNB CHAIN
+    <LandingMotion>
+      <section className="landing-hero">
+        <div className="landing-inner hero">
+          <div className="hero-copy">
+            <div className="hero-kicker">
+              <span className="status-dot" /> Confidential payments on BNB Chain
+            </div>
+            <h1>
+              Pay anyone.
+              <br />
+              <span>Privately.</span>
+            </h1>
+            <p>
+              Send stablecoins with a link. No need to ask for a wallet address
+              first, and no need to make the amount public.
+            </p>
+            <div className="hero-actions">
+              <Link className="button primary" href="/send">
+                Create a payment <span aria-hidden="true">↗</span>
+              </Link>
+              <a className="hero-text-link" href="#how-it-works">
+                See how it works <span aria-hidden="true">↓</span>
+              </a>
+            </div>
+            <div className="hero-trust">
+              <span>
+                Powered by <strong>Zama</strong>
+              </span>
+              <span className="trust-divider" />
+              <span>
+                <strong>BNB Chain</strong> testnet
+              </span>
+            </div>
+          </div>
+          <div className="hero-scene">
+            <div className="scene-orbit orbit-one" aria-hidden="true" />
+            <div className="scene-orbit orbit-two" aria-hidden="true" />
+            <div className="scene-image">
+              <img
+                src="/brand/envelope.webp"
+                alt="Ppay's sculpted violet payment envelope"
+                fetchPriority="high"
+              />
+            </div>
+            <div className="scene-card scene-card-top">
+              <span className="scene-label">Payment amount</span>
+              <div className="encrypted-value" aria-label="Encrypted amount">
+                ••••• <span>cUSDC</span>
+              </div>
+              <span className="scene-chip">
+                <span className="status-dot" /> Encrypted onchain
+              </span>
+            </div>
+            <div className="scene-card scene-card-bottom">
+              <img src="/brand/mark.svg" alt="" className="scene-mark" />
+              <div>
+                <strong>One link. One recipient.</strong>
+                <span>Share it with the person you pay.</span>
+              </div>
+            </div>
+            <span className="scene-caption">A Ppay payment, illustrated</span>
+          </div>
+        </div>
+      </section>
+      <div className="landing-band">
+        <div className="landing-inner band-copy">
+          <span>For team payouts, gifts and reimbursements.</span>
+          <span>
+            One payment or a whole batch. <strong>You decide.</strong>
           </span>
-          <h1>
-            Pay anyone.
-            <br />
-            <span>Privately.</span>
-          </h1>
-          <p>
-            Send stablecoins through a link, without asking for a wallet address
-            first. Keep each payment amount between you and the person you pay.
-          </p>
-          <div className="hero-actions">
-            <Link className="button primary" href="/send">
-              Create a payment <span aria-hidden>↗</span>
-            </Link>
-            <Link className="button secondary" href="/help">
-              How it works
+        </div>
+      </div>
+      <section className="landing-section how-section" id="how-it-works">
+        <div className="landing-inner how-layout">
+          <div className="section-intro" data-reveal>
+            <span className="section-index">
+              <span>01</span> How it works
+            </span>
+            <h2>
+              From your wallet
+              <br className="desktop-break" /> to theirs.
+            </h2>
+            <p>
+              Three steps, whether you are paying one person or a whole team.
+            </p>
+            <Link href="/send" className="button primary">
+              Start a payment <span aria-hidden="true">↗</span>
             </Link>
           </div>
-          <span className="small muted">Built with Zama FHE · BSC testnet</span>
-        </div>
-        <div className="hero-art">
-          <img src="/brand/envelope.png" alt="A violet payment envelope" />
-          <div className="art-caption">
-            <span className="pill">One link. One recipient.</span>
-            <span>Share privately. Claim securely.</span>
+          <div className="flow-steps" data-reveal>
+            <article className="flow-step">
+              <span className="step-counter">01</span>
+              <div>
+                <h3>Choose an amount</h3>
+                <p>
+                  Enter one amount or add a row for each person. Set an expiry,
+                  then approve funding in your wallet.
+                </p>
+              </div>
+            </article>
+            <article className="flow-step">
+              <span className="step-counter">02</span>
+              <div>
+                <h3>Send the link</h3>
+                <p>
+                  Once funding is confirmed, copy each private claim link. Add a
+                  separate unlock code if you want extra protection.
+                </p>
+              </div>
+            </article>
+            <article className="flow-step">
+              <span className="step-counter">03</span>
+              <div>
+                <h3>They claim it</h3>
+                <p>
+                  The recipient chooses their own compatible wallet. If they do
+                  not claim in time, you can recover the unused funds.
+                </p>
+              </div>
+            </article>
           </div>
         </div>
       </section>
-      <section className="how-section">
-        <div>
-          <span className="eyebrow">SIMPLE BY DESIGN</span>
-          <h2>A link for each person.</h2>
-          <p className="muted">
-            From a single gift to a contributor payout, the process stays the
-            same.
-          </p>
-        </div>
-        <div className="steps">
-          <article>
-            <span className="step-num">01</span>
-            <h3>Create</h3>
+      <section className="landing-section privacy-section" id="privacy">
+        <div className="landing-inner privacy-layout">
+          <div className="privacy-visual" data-reveal aria-hidden="true">
+            <div className="privacy-rings">
+              <div />
+              <div />
+              <div />
+            </div>
+            <div className="privacy-glass">
+              <img src="/brand/mark.svg" alt="" />
+              <span>Amount</span>
+              <strong>••••••</strong>
+              <span className="scene-chip">
+                <span className="status-dot" /> Confidential
+              </span>
+            </div>
+            <div className="privacy-verify">
+              <span className="status-dot" /> Verified onchain
+            </div>
+          </div>
+          <div className="section-intro" data-reveal>
+            <span className="section-index">
+              <span>02</span> Privacy, explained
+            </span>
+            <h2>
+              Hide the amount.
+              <br />
+              Keep the proof.
+            </h2>
             <p>
-              Choose one payment or a batch. Review the amounts and fund the
-              escrow using your wallet.
+              With Zama's fully homomorphic encryption, Ppay verifies payments
+              without publishing their amounts onchain. Only authorized parties
+              can reveal the amount.
             </p>
-          </article>
-          <article>
-            <span className="step-num">02</span>
-            <h3>Share</h3>
-            <p>
-              Once funding is confirmed, each payment has its own private claim
-              link.
-            </p>
-          </article>
-          <article>
-            <span className="step-num">03</span>
-            <h3>Claim</h3>
-            <p>
-              The recipient connects a compatible wallet and claims. Unclaimed
-              funds can be recovered after expiry.
-            </p>
-          </article>
+            <div className="privacy-facts">
+              <div>
+                <strong>Encrypted</strong>
+                <span>Payment amounts and confidential token balances.</span>
+              </div>
+              <div>
+                <strong>Public</strong>
+                <span>
+                  Wallet addresses, fees, timing and settlement status.
+                </span>
+              </div>
+            </div>
+            <Link href="/help" className="hero-text-link">
+              Read the privacy guide <span aria-hidden="true">↗</span>
+            </Link>
+          </div>
         </div>
       </section>
-      <section className="privacy-banner">
-        <div>
-          <span className="eyebrow">PRIVACY, EXPLAINED</span>
-          <h2>
-            Amounts stay encrypted.
-            <br />
-            Transactions stay verifiable.
-          </h2>
+      <section className="landing-section landing-end">
+        <div className="landing-inner end-panel" data-reveal>
+          <div>
+            <span className="section-index">
+              <span>03</span> Try Ppay
+            </span>
+            <h2>
+              Ready to send
+              <br />
+              your first link?
+            </h2>
+            <p>
+              Try the full payment flow on BNB Smart Chain testnet. Test tokens
+              have no monetary value.
+            </p>
+          </div>
+          <Link href="/send" className="button primary">
+            Open app <span aria-hidden="true">↗</span>
+          </Link>
         </div>
-        <p>
-          Ppay uses Zama's fully homomorphic encryption to calculate and verify
-          payments without revealing their amounts onchain. Wallet addresses,
-          fees and the timing of transactions remain public.
-        </p>
       </section>
-    </div>
+    </LandingMotion>
   );
 }

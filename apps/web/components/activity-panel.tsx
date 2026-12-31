@@ -281,10 +281,11 @@ export default function ActivityPanel() {
     <section className="workspace">
       <div className="page-head">
         <div>
-          <span className="eyebrow">PAYMENT HISTORY</span>
+          <span className="eyebrow">Payment history</span>
           <h1>Activity</h1>
           <p>
-            Follow funding, claim verification and recovery directly onchain.
+            Track the payments you have sent or received, check their status,
+            and recover expired funds.
           </p>
         </div>
         <WalletButton busy={wallet.connecting || busy} />
@@ -327,8 +328,8 @@ export default function ActivityPanel() {
         <TxLink hash={tx} />
         {!items.length && (
           <p className="muted small" style={{ marginTop: 20 }}>
-            No records loaded. Connect your wallet to find recent payments, or
-            paste a public ID.
+            Connect your wallet to see recent payments, or look up a public
+            payment ID.
           </p>
         )}
         {items.map((item) => {
