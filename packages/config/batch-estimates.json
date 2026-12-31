@@ -1,0 +1,16 @@
+{
+  "chainId": 97,
+  "kind": "read-only estimates, not executed transactions",
+  "results": [
+    {
+      "count": 5,
+      "gasEstimate": "2483128",
+      "encryptionAndEstimateMs": 10774
+    },
+    {
+      "count": 10,
+      "gasEstimate": "4175223",
+      "encryptionAndEstimateMs": 5177
+    }
+  ]
+}

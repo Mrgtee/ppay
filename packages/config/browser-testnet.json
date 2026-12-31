@@ -1,0 +1,29 @@
+{
+  "chainId": 97,
+  "amount": "0.23 mock cUSDC",
+  "paymentId": "0xdc77686ba38093c291c47bac2b5b1e797ec8141b4e339e387af6b0aa07e3f153",
+  "funded": true,
+  "claimed": true,
+  "fragmentRemoved": true,
+  "credentialLeakDetected": false,
+  "protectedMode": false,
+  "transactions": [
+    {
+      "sender": "0xDE07cc401609Ea391019d0A6F31d19BD3bFf5b35",
+      "hash": "0xbb688e3440c2203b57c21dd8ea244df1794e90bf2c34c5965ed2e27525914dcd"
+    },
+    {
+      "sender": "0xDE07cc401609Ea391019d0A6F31d19BD3bFf5b35",
+      "hash": "0x9d720ffaa3cce7f8a04a9cfb833405d9f928d647f25274face5f4b700a7c3804"
+    },
+    {
+      "sender": "0x38aF467a21Dc7F9E2d1Cf2Df0a8DAC04faAC4b3C",
+      "hash": "0x0c2d6fb387f4103a74738d72d4dad5757b8b80f86f9b1739b58dae816dfd47a2"
+    },
+    {
+      "sender": "0x38aF467a21Dc7F9E2d1Cf2Df0a8DAC04faAC4b3C",
+      "hash": "0x2151d3219f18ac3f1606cf40040aa32ac88ce937573a79b0a446ec895bb72594"
+    }
+  ],
+  "walletInterface": "Local EIP-1193 test adapter; real testnet transactions"
+}

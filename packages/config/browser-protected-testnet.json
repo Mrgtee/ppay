@@ -1,0 +1,58 @@
+{
+  "chainId": 97,
+  "amount": "0.23 mock cUSDC",
+  "paymentId": "0xbe84f30ef6db7049b774a484380872b1eff4db97681ba4f3935e47dec21cfd37",
+  "recipient": "0x38aF467a21Dc7F9E2d1Cf2Df0a8DAC04faAC4b3C",
+  "funded": true,
+  "claimed": true,
+  "protectedMode": true,
+  "incorrectUnlockCodeRejectedInBrowser": true,
+  "encryptedNoteReadInBrowser": true,
+  "transactions": [
+    {
+      "label": "Mint mock USDC",
+      "hash": "0xe14ad8c3593187c3757d81fcbe7e193c6c20a1908a95091537a0aa45ad688bd3",
+      "gas": "52575",
+      "block": 151602201
+    },
+    {
+      "label": "Approve wrapper",
+      "hash": "0x173c828184b89b67b83645c477862ce0ffa10f439d53061d9324a586e8857a58",
+      "gas": "46892",
+      "block": 151602214
+    },
+    {
+      "label": "Shield mock USDC",
+      "hash": "0x936df18a7f5327cba85485f853fde7045483223ef253740f5c83b748c8f7465c",
+      "gas": "349560",
+      "block": 151602226
+    },
+    {
+      "label": "Fund protected link",
+      "hash": "0xfcd4d3a36c230fd6896607493cfef1ab2d477d6d2e3962e67662876876e71b42",
+      "gas": "1140536",
+      "block": 151602271
+    },
+    {
+      "label": "Verify funding",
+      "hash": "0x1736a37bc7840e53c1873384f732c43964dfcd92c90f937a47b723ecf529977b",
+      "gas": "372713",
+      "block": 151602294
+    },
+    {
+      "label": "Claim protected link",
+      "hash": "0xa3c0b7e190aa5bb612b8b0044e16b579ee84cffad918a5fd77e4b8662cfbea3c",
+      "gas": "708114",
+      "block": 151602320
+    },
+    {
+      "label": "Verify settlement",
+      "hash": "0x0c8656a6bcf731ea595be02109cda638f3ff1be1d14d9a00df5625c79e5ea375",
+      "gas": "375252",
+      "block": 151602340
+    }
+  ],
+  "walletInterface": "Local EIP-1193 test adapter; real testnet transactions",
+  "activityVerified": true,
+  "signedReceiptVerified": true
+}
