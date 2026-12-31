@@ -204,3 +204,127 @@ test("wallet picker connects the selected EIP-6963 provider", async ({
   await selected.click();
   await expect(page.getByRole("button", { name: /disconnect/i })).toBeVisible();
 });
+
+test("public landing and payment workspace have separate navigation", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const header = page.locator("header");
+  await expect(header.getByRole("link", { name: "Open app" })).toBeVisible();
+  for (const name of ["Send", "Activity", "Wallet"]) {
+    await expect(header.getByRole("link", { name, exact: true })).toHaveCount(
+      0,
+    );
+  }
+  await header.getByRole("link", { name: "How it works" }).click();
+  await expect(page.locator("#how-it-works")).toBeInViewport();
+  await header.getByRole("link", { name: "Open app" }).click();
+  await expect(page).toHaveURL(/\/send$/);
+  await expect(
+    header.getByRole("link", { name: "Send", exact: true }),
+  ).toHaveAttribute("aria-current", "page");
+  await expect(header.getByRole("link", { name: "Open app" })).toHaveCount(0);
+  await header.getByRole("link", { name: "Activity", exact: true }).click();
+  await expect(page).toHaveURL(/\/activity$/);
+  await expect(
+    header.getByRole("link", { name: "Activity", exact: true }),
+  ).toHaveAttribute("aria-current", "page");
+  await header.getByRole("link", { name: "Ppay home" }).click();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(header.getByRole("link", { name: "Open app" })).toBeVisible();
+});
+
+test("appearance persists across routes and follows system changes", async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto("/");
+  const appearance = page.getByLabel("Appearance");
+  const html = page.locator("html");
+  await expect(appearance).toHaveValue("system");
+  await expect(html).toHaveAttribute("data-theme", "light");
+  await appearance.selectOption("dark");
+  await expect(html).toHaveAttribute("data-theme", "dark");
+  await page.reload();
+  await expect(html).toHaveAttribute("data-theme", "dark");
+  await expect(appearance).toHaveValue("dark");
+  await page.locator("header").getByRole("link", { name: "Open app" }).click();
+  await expect(html).toHaveAttribute("data-theme", "dark");
+  await appearance.selectOption("light");
+  await expect(html).toHaveAttribute("data-theme", "light");
+  await appearance.selectOption("system");
+  await page.emulateMedia({ colorScheme: "dark" });
+  await expect(html).toHaveAttribute("data-theme", "dark");
+  await page.emulateMedia({ colorScheme: "light" });
+  await expect(html).toHaveAttribute("data-theme", "light");
+});
+
+test("dark mobile layout and reduced motion remain usable", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 740 });
+  await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });
+  for (const route of [
+    "/",
+    "/send",
+    "/wallet",
+    "/activity",
+    "/help",
+    "/claim/invalid",
+  ]) {
+    await page.goto(route);
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    await expect(page.locator("h1")).toBeVisible();
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth > innerWidth + 1,
+      ),
+      route,
+    ).toBe(false);
+  }
+  await page.goto("/");
+  await page.locator("#privacy").scrollIntoViewIfNeeded();
+  await expect(
+    page.getByRole("heading", { name: "Hide the amount. Keep the proof." }),
+  ).toBeVisible();
+  expect(
+    await page
+      .locator(".scene-card-top")
+      .evaluate((element) => getComputedStyle(element).animationName),
+  ).toBe("none");
+});
+
+test("landing sections reveal when scrolling and the dark wallet picker opens", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.emulateMedia({
+    colorScheme: "dark",
+    reducedMotion: "no-preference",
+  });
+  await page.goto("/");
+  const privacy = page.locator("#privacy .section-intro");
+  await expect(privacy).toHaveClass(/will-reveal/);
+  await privacy.scrollIntoViewIfNeeded();
+  await expect(privacy).toHaveClass(/is-visible/);
+  await expect(privacy).toHaveCSS("opacity", "1");
+  await page.locator("header").getByRole("link", { name: "Open app" }).click();
+  await page
+    .getByRole("button", { name: "Connect wallet", exact: true })
+    .click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  // CI intentionally builds without a public WalletConnect project ID.
+  if (await page.locator(".wallet-menu").count()) {
+    await expect(
+      page.getByRole("dialog", { name: "Choose a wallet" }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: /Browser wallet/i }),
+    ).toBeVisible();
+  } else {
+    await expect(page.getByRole("button", { name: /Rainbow/i })).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: /^WalletConnect$/i }),
+    ).toBeVisible();
+  }
+});
