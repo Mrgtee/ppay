@@ -5,6 +5,10 @@ import { readFile, writeFile, access } from "node:fs/promises";
 import { createWalletClient, createPublicClient, http } from "viem";
 import { bscTestnet } from "viem/chains";
 import { privateKeyToAccount } from "viem/accounts";
+import {
+  installTestWallet,
+  connectTestWallet,
+} from "./test-wallet-browser.mjs";
 
 const key = process.env.PPAY_DEPLOYER_PRIVATE_KEY,
   walletFile = process.env.PPAY_TEST_WALLETS_FILE;
@@ -88,6 +92,16 @@ async function makePage(account) {
       if (method === "eth_accounts" || method === "eth_requestAccounts")
         return [account.address];
       if (method === "eth_chainId") return "0x61";
+      if (method === "wallet_requestPermissions")
+        return [
+          {
+            parentCapability: "eth_accounts",
+            caveats: [
+              { type: "restrictReturnedAccounts", value: [account.address] },
+            ],
+          },
+        ];
+      if (method === "wallet_revokePermissions") return null;
       if (method === "wallet_switchEthereumChain") {
         if (params[0]?.chainId !== "0x61") throw Error("Testnet only");
         return null;
@@ -137,16 +151,7 @@ async function makePage(account) {
       throw Error("Unsupported test wallet request " + method);
     },
   );
-  await context.addInitScript(() => {
-    Object.defineProperty(window, "ethereum", {
-      value: {
-        request: (args) => window.ppayTestWallet(args),
-        on: () => {},
-        removeListener: () => {},
-      },
-      configurable: false,
-    });
-  });
+  await installTestWallet(context, "ppayTestWallet");
   const page = await context.newPage();
   page.on("request", (r) => {
     if (!secret) earlierRequests.push(r.url() + "\n" + (r.postData() || ""));
@@ -168,11 +173,7 @@ try {
   const a = await makePage(sender);
   if (protectedMode) {
     await a.page.goto(origin + "/wallet");
-    await a.page
-      .getByRole("button", {
-        name: new RegExp(sender.address.slice(0, 6), "i"),
-      })
-      .waitFor({ timeout: 30000 });
+    await connectTestWallet(a.page, sender.address);
     await a.page.getByLabel("Amount of mock USDC").fill("1");
     for (const action of ["Mint test USDC", "Shield into cUSDC"]) {
       await a.page.getByRole("button", { name: action }).click();
@@ -195,9 +196,7 @@ try {
     console.log("Wallet mint and shield completed in browser.");
   }
   await a.page.goto(origin + "/send");
-  await a.page
-    .getByRole("button", { name: new RegExp(sender.address.slice(0, 6), "i") })
-    .waitFor({ timeout: 30000 });
+  await connectTestWallet(a.page, sender.address);
   await a.page.getByLabel("Amount", { exact: true }).fill("0.23");
   if (protectedMode) {
     await a.page.getByLabel("Link expires after").selectOption("300");
@@ -256,6 +255,7 @@ try {
   earlierRequests.length = 0;
   const b = await makePage(recipient);
   await b.page.goto(url);
+  await connectTestWallet(b.page, recipient.address);
   if (protectedMode) {
     const field = b.page.getByLabel("Unlock code", { exact: true });
     await field.fill("A".repeat(43));
@@ -298,6 +298,7 @@ try {
   }
   if (protectedMode) {
     await b.page.goto(origin + "/activity");
+    await connectTestWallet(b.page, recipient.address);
     await b.page
       .getByLabel("Look up batch or payment ID")
       .fill(link.pathname.split("/").at(-1));
@@ -315,6 +316,7 @@ try {
     );
   }
   await a.page.goto(origin + "/activity");
+  await connectTestWallet(a.page, sender.address);
   await a.page
     .getByLabel("Look up batch or payment ID")
     .fill(link.pathname.split("/").at(-1));

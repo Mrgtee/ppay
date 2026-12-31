@@ -16,7 +16,7 @@ Open [ppay-blond.vercel.app](https://ppay-blond.vercel.app). The public app runs
 
 ### Prepare a testnet wallet
 
-1. Connect a compatible wallet in **Wallet** on BNB Smart Chain testnet (chain ID 97).
+1. Select **Connect wallet** and choose Rainbow, MetaMask, Rabby, Trust Wallet, or another compatible wallet through WalletConnect. On desktop, you can scan the WalletConnect QR code with a mobile wallet. Use BNB Smart Chain testnet (chain ID 97); the chosen wallet must support this network.
 2. Obtain free tBNB for transaction fees using a [BNB Chain testnet faucet](https://docs.bnbchain.org/bnb-smart-chain/developers/faucet/).
 3. Mint mock USDC and shield the amount you want to use into cUSDCMock. Shielding is a public conversion; individual confidential transfers are encrypted.
 4. Reveal the confidential balance if needed. A wallet signature authorizes permitted decryption.
@@ -112,11 +112,13 @@ We ran two separate end-to-end payment journeys on the public Vercel deployment 
 
 All 12 transaction receipts succeeded, and direct reads of the verified escrow confirmed the funded batches and claimed payments. All seven browser checks passed against the public site. These browser tests used dedicated independent testnet wallet accounts through a restricted EIP-1193 test adapter, with real onchain transactions and Zama encryption/decryption.
 
+The RainbowKit integration was tested separately against real BSC testnet transactions. Two independent browser wallets funded and claimed 0.23 mock cUSDC, then independently revealed the amount in Activity and verified the recipient's signed receipt. [Wallet picker rehearsal](packages/config/browser-wallet-picker-testnet.json). An independent WalletConnect client also paired through the real relay and signed a Zama decryption permit to reveal a previously settled payment; no additional transfer was needed. [WalletConnect evidence](packages/config/walletconnect-testnet.json). These checks verify the selector and relay integration, not every individual wallet's network support.
+
 See the [full production verification](docs/production-verification.md) and [GitHub CI checks](https://github.com/Mrgtee/ppay/actions/runs/52885430996). No mainnet funds were used.
 
 ## How to run
 
-Requirements: Node.js 22 or newer (developed with Node 24), npm, a compatible wallet extension or mobile wallet browser and internet access to BSC testnet and the Zama relayer.
+Requirements: Node.js 22 or newer (developed with Node 24), npm, a compatible wallet extension, mobile wallet, or WalletConnect-compatible wallet and internet access to BSC testnet and the Zama relayer.
 
 From the repository root:
 
@@ -141,10 +143,11 @@ npm run test:browser -w @ppay/web
 
 ### Configuration
 
-The file `.env.example` documents inputs. Do not commit secret files.
+The file `.env.example` documents inputs. Do not commit secret files. For WalletConnect, copy the example values you need into `apps/web/.env.local` and set your own public project ID from the Reown dashboard. Allowlist your deployment and local development origins in the dashboard. Without a project ID, Ppay offers installed-wallet selection instead of a WalletConnect QR code.
 
 | Variable | Purpose |
 | --- | --- |
+| `NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID` | Public Reown project ID for the RainbowKit wallet picker and WalletConnect relay. Optional for installed wallets. |
 | `NEXT_PUBLIC_BSC_RPC` | Optional public BSC testnet RPC URL. Defaults to the BNB Chain public RPC. |
 | `NEXT_PUBLIC_BSC_LOG_RPC` | Optional public RPC for event history. Defaults to the BSC testnet PublicNode RPC. |
 | `NEXT_PUBLIC_ESCROW_ADDRESS` | Optional replacement testnet contract address. Defaults to the tracked deployment. |
@@ -152,12 +155,12 @@ The file `.env.example` documents inputs. Do not commit secret files.
 | `BSC_TESTNET_RPC` | Optional RPC override for test and deployment scripts. |
 | `PPAY_DEPLOYER_PRIVATE_KEY` | Dedicated testnet signer for deployment scripts only. Not needed by the browser. |
 
-The web app uses Next.js, TypeScript, Viem and Zama's browser SDK. The Solidity workspace uses Hardhat and the pinned Zama FHE library. A database is not needed: escrow state and public events are the source of truth. See `apps/web`, `packages/contracts` and `packages/config`.
+The web app uses Next.js, TypeScript, Viem, Wagmi, RainbowKit and Zama's browser SDK. The Solidity workspace uses Hardhat and the pinned Zama FHE library. A database is not needed: escrow state and public events are the source of truth. See `apps/web`, `packages/contracts` and `packages/config`.
 
 ## Tests and limitations
 
-Eight local contract tests verify allocation isolation, funding failure, wrong signatures, proof replay, partial transfers and expiry recovery. The real network rehearsal separately proves the Zama SDK and onchain KMS verification. Seven browser checks cover six routes at 360, 768 and 1440 px, payment review, input validation, CSV import and protected-link credential isolation. Four cryptography tests cover normal and protected link round-trips, incorrect unlock codes, wrong payment IDs and tampered ciphertext. The live browser rehearsal uses a dedicated test-wallet interface, not fabricated transactions. The protected payment was looked up again in Activity, its authorized amount decrypted, and the downloaded receipt signature verified without another payment. The production dependency audit reported no vulnerabilities at the time of testing; this is not a substitute for an independent security audit. [Standard link evidence](packages/config/browser-testnet.json) · [Protected link evidence](packages/config/browser-protected-testnet.json).
+Eight local contract tests verify allocation isolation, funding failure, wrong signatures, proof replay, partial transfers and expiry recovery. The real network rehearsal separately proves the Zama SDK and onchain KMS verification. Eight browser checks cover explicit selection between installed wallets, six routes at 360, 768 and 1440 px, payment review, input validation, CSV import and protected-link credential isolation. Four cryptography tests cover normal and protected link round-trips, incorrect unlock codes, wrong payment IDs and tampered ciphertext. The live browser rehearsal uses a dedicated test-wallet interface, not fabricated transactions. The protected payment was looked up again in Activity, its authorized amount decrypted, and the downloaded receipt signature verified without another payment. The production dependency audit reported no vulnerabilities at the time of testing; this is not a substitute for an independent security audit. [Standard link evidence](packages/config/browser-testnet.json) · [Protected link evidence](packages/config/browser-protected-testnet.json).
 
-This is a working testnet build, not an audited mainnet financial product. The application depends on Zama's testnet relayer and BSC RPC availability. The initial asset is cUSDCMock, not real USDC. Recipient wallets need gas. Public activity discovery is paged; a payment ID can also be looked up directly. A link lost before it is shared is not recoverable from the server, although the sender can recover the allocation after expiry.
+This is a working testnet build, not an audited mainnet financial product. The application depends on Zama's testnet relayer and BSC RPC availability. Remote wallet pairing also depends on WalletConnect relay availability and the chosen wallet’s BSC testnet support. The initial asset is cUSDCMock, not real USDC. Recipient wallets need gas. Public activity discovery is paged; a payment ID can also be looked up directly. A link lost before it is shared is not recoverable from the server, although the sender can recover the allocation after expiry.
 
 The next production steps are independent contract audit, repeated larger-batch execution and performance testing, improved wallet coverage, operations and legal review. No arbitrary owner withdrawal exists in the deployed escrow.

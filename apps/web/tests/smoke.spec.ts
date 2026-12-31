@@ -126,3 +126,81 @@ test("protected link key and unlock code stay local", async ({ page }) => {
   await expect(page.getByLabel("Unlock code")).toHaveCount(0);
   expect(leak).toBe(false);
 });
+
+test("wallet picker connects the selected EIP-6963 provider", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    const icon =
+      "data:image/svg+xml," +
+      encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#603beb"/></svg>',
+      );
+    const make = (address: string) => ({
+      request: async ({ method }: { method: string }) => {
+        if (method === "eth_accounts" || method === "eth_requestAccounts")
+          return [address];
+        if (method === "eth_chainId") return "0x61";
+        if (method === "wallet_requestPermissions")
+          return [
+            {
+              parentCapability: "eth_accounts",
+              caveats: [{ type: "restrictReturnedAccounts", value: [address] }],
+            },
+          ];
+        if (method === "wallet_revokePermissions") return null;
+        throw Error("No signing in the wallet-selection smoke test.");
+      },
+      on: () => {},
+      removeListener: () => {},
+    });
+    const preferred = make("0x1111111111111111111111111111111111111111");
+    const other = make("0x2222222222222222222222222222222222222222");
+    Object.defineProperty(window, "ethereum", { value: other });
+    const announce = () => {
+      for (const detail of [
+        {
+          info: {
+            uuid: "c9b4e67a-efe9-4fac-bcd5-2a4f058cae81",
+            name: "Preferred Test Wallet",
+            rdns: "app.ppay.preferred",
+            icon,
+          },
+          provider: preferred,
+        },
+        {
+          info: {
+            uuid: "c9b4e67a-efe9-4fac-bcd5-2a4f058cae82",
+            name: "Other Test Wallet",
+            rdns: "app.ppay.other",
+            icon,
+          },
+          provider: other,
+        },
+      ])
+        window.dispatchEvent(
+          new CustomEvent("eip6963:announceProvider", {
+            detail: Object.freeze(detail),
+          }),
+        );
+    };
+    window.addEventListener("eip6963:requestProvider", announce);
+    announce();
+  });
+  await page.goto("/wallet");
+  await page
+    .getByRole("button", { name: "Connect wallet", exact: true })
+    .click();
+  await expect(
+    page.getByRole("button", { name: /Preferred Test Wallet/i }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: /Other Test Wallet/i }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: /Preferred Test Wallet/i }).click();
+  const selected = page.getByRole("button", { name: /0x1111/i });
+  await expect(selected).toBeVisible({ timeout: 30000 });
+  await expect(page.getByRole("button", { name: /0x2222/i })).toHaveCount(0);
+  await selected.click();
+  await expect(page.getByRole("button", { name: /disconnect/i })).toBeVisible();
+});

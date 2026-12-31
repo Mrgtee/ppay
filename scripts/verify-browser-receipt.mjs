@@ -3,6 +3,10 @@ import { readFile, writeFile } from "node:fs/promises";
 import { privateKeyToAccount } from "viem/accounts";
 import { createPublicClient, http, hexToString, verifyMessage } from "viem";
 import { bscTestnet } from "viem/chains";
+import {
+  installTestWallet,
+  connectTestWallet,
+} from "./test-wallet-browser.mjs";
 const file = process.env.PPAY_TEST_WALLETS_FILE;
 if (!file) throw Error("Provide a dedicated testnet wallet fixture.");
 const keys = JSON.parse(await readFile(file, "utf8"));
@@ -48,6 +52,15 @@ try {
       if (method === "eth_accounts" || method === "eth_requestAccounts")
         return [account.address];
       if (method === "eth_chainId") return "0x61";
+      if (method === "wallet_requestPermissions")
+        return [
+          {
+            parentCapability: "eth_accounts",
+            caveats: [
+              { type: "restrictReturnedAccounts", value: [account.address] },
+            ],
+          },
+        ];
       if (method === "eth_signTypedData_v4") {
         const [addr, raw] = params;
         const x = JSON.parse(raw);
@@ -80,16 +93,9 @@ try {
       throw Error("Unsupported read-only test wallet request " + method);
     },
   );
-  await page.addInitScript(() => {
-    Object.defineProperty(window, "ethereum", {
-      value: {
-        request: (args) => window.ppayReceiptWallet(args),
-        on: () => {},
-        removeListener: () => {},
-      },
-    });
-  });
+  await installTestWallet(page.context(), "ppayReceiptWallet");
   await page.goto(origin + "/activity");
+  await connectTestWallet(page, account.address);
   await page.getByLabel("Look up batch or payment ID").fill(evidence.paymentId);
   await page.getByRole("button", { name: "Look up", exact: true }).click();
   await page.getByText("Claimed", { exact: true }).waitFor({ timeout: 30000 });
@@ -132,6 +138,7 @@ try {
   )
     throw Error("Downloaded receipt did not verify.");
   evidence.activityVerified = true;
+  evidence.recipientActivityVerified = true;
   evidence.signedReceiptVerified = true;
   await writeFile(path, JSON.stringify(evidence, null, 2) + "\n");
   console.log(
