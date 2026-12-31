@@ -48,6 +48,7 @@ The final video records a two-recipient batch with protected links and real test
 
 - [RainbowKit wallet picker and real BSC sender/recipient rehearsal](../packages/config/browser-wallet-picker-testnet.json)
 - [Independent WalletConnect pairing and authorized decryption](../packages/config/walletconnect-testnet.json)
+- [Custom-domain WalletConnect pairing and authorized decryption](../packages/config/walletconnect-custom-domain-testnet.json). The 14 browser checks also passed against www.ppay.fun with the live public proof enabled.
 - [Earlier local-origin standard](../packages/config/browser-testnet.json) and [protected](../packages/config/browser-protected-testnet.json) payment reports
 
 The wallet relay check verifies pairing and decryption, not every wallet's network support. The recorded browser tests are independent of contract unit tests.
