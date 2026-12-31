@@ -2,6 +2,8 @@
 
 **Pay anyone. Privately.**
 
+[Open Ppay](https://ppay-blond.vercel.app) · [Verified escrow source](https://repo.sourcify.dev/97/0x8E2eBBD406127B76FfE61bb2624a2d536a5697FE) · [Production verification](docs/production-verification.md)
+
 Ppay lets a small team send stablecoin payments without collecting everyone's wallet address first. A sender funds a link, sends it privately, and the recipient chooses a wallet when claiming. For a team payout, the sender prepares several amounts in a single batch. Each person receives a separate link.
 
 Paying contributors through ordinary blockchain transfers publishes the individual amounts. We use Zama's fully homomorphic encryption (FHE) so the smart contract can add, compare and settle payments without exposing those amounts.
@@ -9,6 +11,8 @@ Paying contributors through ordinary blockchain transfers publishes the individu
 Ppay is built for the **Zama Confidential Onchain Finance** track of the BNB Chain Privacy Hackathon. It uses real BNB Smart Chain testnet transactions and mock tokens. No real money is required.
 
 ## Try it
+
+Open [ppay-blond.vercel.app](https://ppay-blond.vercel.app). The public app runs on BSC testnet, so use testnet tokens only. No existing wallet addresses from recipients are needed before funding a link.
 
 ### Prepare a testnet wallet
 
@@ -96,6 +100,19 @@ The app shows its onchain status and leaves the amount hidden.
 ### Batch performance
 
 A real three-row funding transaction consumed 1,823,703 gas, excluding its separate proof finalization. Five-row and ten-row funding estimated 2,483,128 and 4,175,223 gas respectively using real encrypted inputs on BSC testnet. The latter two figures are read-only estimates, not executed payments. [Estimation output](packages/config/batch-estimates.json).
+
+## Live sender and recipient verification
+
+We ran two separate end-to-end payment journeys on the public Vercel deployment from distinct testnet accounts. Each payment was 0.23 mock cUSDC. Both senders and recipients independently looked up and decrypted the claimed amount; the recipients downloaded signed receipts. The protected link also rejected an incorrect unlock code and revealed its private note only after the correct code was supplied.
+
+| Public workflow | Settlement proof |
+| --- | --- |
+| Standard link | [BSC testnet transaction](https://testnet.bscscan.com/tx/0x68bb26ef93294d19ca3caa45cd5d578d86cd8e1bea4808e91f86c5852cfb4634) |
+| Protected link | [BSC testnet transaction](https://testnet.bscscan.com/tx/0x01b222debd3a862d8e33eec678df119bae6a0ee9b320e28bb6306a80abf3b64e) |
+
+All 12 transaction receipts succeeded, and direct reads of the verified escrow confirmed the funded batches and claimed payments. All seven browser checks passed against the public site. These browser tests used dedicated independent testnet wallet accounts through a restricted EIP-1193 test adapter, with real onchain transactions and Zama encryption/decryption.
+
+See the [full production verification](docs/production-verification.md) and [GitHub CI checks](https://github.com/Mrgtee/ppay/actions/runs/52885430996). No mainnet funds were used.
 
 ## How to run
 
