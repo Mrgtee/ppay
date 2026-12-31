@@ -20,7 +20,7 @@ const transport = { [bscTestnet.id]: http(rpc) };
 const chains = [bscTestnet] as const;
 const appOrigin =
   typeof window === "undefined"
-    ? "https://ppay-blond.vercel.app"
+    ? "https://www.ppay.fun"
     : window.location.origin;
 
 // Without a dedicated project ID, installed wallets remain usable.

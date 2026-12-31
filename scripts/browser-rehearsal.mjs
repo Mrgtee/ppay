@@ -40,11 +40,12 @@ if (
   targetUrl.origin !== origin ||
   !(
     origin === "http://127.0.0.1:3100" ||
+    origin === "https://www.ppay.fun" ||
     (targetUrl.protocol === "https:" &&
       targetUrl.hostname.endsWith(".vercel.app"))
   )
 )
-  throw Error("Use the local or verified HTTPS Vercel preview origin.");
+  throw Error("Use the local or verified Ppay HTTPS origin.");
 const reportName = process.env.PPAY_TEST_REPORT;
 if (reportName && !/^browser-[a-z0-9-]+-testnet\.json$/.test(reportName))
   throw Error("Invalid test evidence filename.");

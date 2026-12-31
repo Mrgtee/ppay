@@ -14,7 +14,8 @@ if (!projectId || !/^[a-f0-9]{32}$/i.test(projectId) || !walletFile)
 const origin = process.env.PPAY_TEST_ORIGIN || "http://127.0.0.1:3100";
 if (
   origin !== "http://127.0.0.1:3100" &&
-  origin !== "https://ppay-blond.vercel.app"
+  origin !== "https://ppay-blond.vercel.app" &&
+  origin !== "https://www.ppay.fun"
 )
   throw Error("Use the verified Ppay origin.");
 const fixture = JSON.parse(await readFile(walletFile, "utf8"));
@@ -42,8 +43,8 @@ try {
     metadata: {
       name: "Ppay testnet compatibility wallet",
       description: "Read-only automated WalletConnect test",
-      url: "https://ppay-blond.vercel.app",
-      icons: ["https://ppay-blond.vercel.app/apple-touch-icon.png"],
+      url: "https://www.ppay.fun",
+      icons: ["https://www.ppay.fun/apple-touch-icon.png"],
     },
   });
   let resolvePair, rejectPair;
@@ -177,7 +178,12 @@ try {
     noPaymentSent: true,
   };
   await writeFile(
-    new URL("../packages/config/walletconnect-testnet.json", import.meta.url),
+    new URL(
+      origin === "https://www.ppay.fun"
+        ? "../packages/config/walletconnect-custom-domain-testnet.json"
+        : "../packages/config/walletconnect-testnet.json",
+      import.meta.url,
+    ),
     JSON.stringify(evidence, null, 2) + "\n",
     { flag: "wx" },
   );

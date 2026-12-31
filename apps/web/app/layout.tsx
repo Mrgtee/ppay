@@ -39,7 +39,19 @@ export default async function Layout({
               BNB Smart Chain testnet only. Test funds have no monetary value.
             </p>
           </div>
-          <Link href="/help">Privacy &amp; help</Link>
+          <nav className="footer-links" aria-label="Project links">
+            <Link href="/help">Privacy &amp; help</Link>
+            <a
+              href="https://youtu.be/5LOUTOlXbMY"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Walkthrough
+            </a>
+            <a href="https://x.com/ppaybnb" target="_blank" rel="noreferrer">
+              Follow on X
+            </a>
+          </nav>
         </footer>
       </body>
     </html>

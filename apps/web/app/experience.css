@@ -179,6 +179,12 @@ p {
   padding: 36px 44px;
   background: transparent;
 }
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  align-items: center;
+}
 .site-footer a:hover {
   color: var(--violet);
 }

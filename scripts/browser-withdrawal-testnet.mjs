@@ -41,7 +41,8 @@ if ((await client.getChainId()) !== 97 || manifest.chainId !== 97)
 const origin = process.env.PPAY_TEST_ORIGIN || "http://127.0.0.1:3100";
 if (
   origin !== "http://127.0.0.1:3100" &&
-  origin !== "https://ppay-blond.vercel.app"
+  origin !== "https://ppay-blond.vercel.app" &&
+  origin !== "https://www.ppay.fun"
 )
   throw Error("Use only the Ppay local or verified public origin.");
 const evidence = new URL(
