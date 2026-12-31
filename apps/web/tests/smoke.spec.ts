@@ -234,32 +234,40 @@ test("public landing and payment workspace have separate navigation", async ({
   await expect(header.getByRole("link", { name: "Open app" })).toBeVisible();
 });
 
-test("appearance persists across routes and follows system changes", async ({
+test("Ppay stays light regardless of saved or system appearance", async ({
   page,
 }) => {
-  await page.emulateMedia({ colorScheme: "light" });
-  await page.goto("/");
-  const appearance = page.getByLabel("Appearance");
-  const html = page.locator("html");
-  await expect(appearance).toHaveValue("system");
-  await expect(html).toHaveAttribute("data-theme", "light");
-  await appearance.selectOption("dark");
-  await expect(html).toHaveAttribute("data-theme", "dark");
-  await page.reload();
-  await expect(html).toHaveAttribute("data-theme", "dark");
-  await expect(appearance).toHaveValue("dark");
-  await page.locator("header").getByRole("link", { name: "Open app" }).click();
-  await expect(html).toHaveAttribute("data-theme", "dark");
-  await appearance.selectOption("light");
-  await expect(html).toHaveAttribute("data-theme", "light");
-  await appearance.selectOption("system");
+  await page.addInitScript(() => localStorage.setItem("ppay-theme", "dark"));
   await page.emulateMedia({ colorScheme: "dark" });
-  await expect(html).toHaveAttribute("data-theme", "dark");
-  await page.emulateMedia({ colorScheme: "light" });
-  await expect(html).toHaveAttribute("data-theme", "light");
+  await page.goto("/");
+  await expect(page.getByLabel("Appearance")).toHaveCount(0);
+  await expect(page.locator("html")).toHaveCSS("color-scheme", "light");
+  await page.locator("header").getByRole("link", { name: "Open app" }).click();
+  await expect(page.locator("html")).toHaveCSS("color-scheme", "light");
+  await expect(page.getByLabel("Appearance")).toHaveCount(0);
 });
 
-test("dark mobile layout and reduced motion remain usable", async ({
+test("header hides on upward scrolling, returns downward and stays at the top", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/");
+  const header = page.locator("header");
+  await page.evaluate(() => window.scrollTo({ top: 850, behavior: "instant" }));
+  await expect(header).not.toHaveClass(/header-hidden/);
+  await expect(header).toBeInViewport();
+  await page.evaluate(() => window.scrollTo({ top: 550, behavior: "instant" }));
+  await expect(header).toHaveClass(/header-hidden/);
+  await expect(header).toHaveCSS("opacity", "0");
+  await page.evaluate(() => window.scrollTo({ top: 760, behavior: "instant" }));
+  await expect(header).not.toHaveClass(/header-hidden/);
+  await expect(header).toHaveCSS("opacity", "1");
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  await expect(header).not.toHaveClass(/header-hidden/);
+  await expect(header.getByRole("link", { name: "Open app" })).toBeInViewport();
+});
+
+test("light mobile layout and reduced motion remain usable", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 320, height: 740 });
@@ -273,7 +281,7 @@ test("dark mobile layout and reduced motion remain usable", async ({
     "/claim/invalid",
   ]) {
     await page.goto(route);
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    await expect(page.locator("html")).toHaveCSS("color-scheme", "light");
     await expect(page.locator("h1")).toBeVisible();
     expect(
       await page.evaluate(
@@ -285,7 +293,7 @@ test("dark mobile layout and reduced motion remain usable", async ({
   await page.goto("/");
   await page.locator("#privacy").scrollIntoViewIfNeeded();
   await expect(
-    page.getByRole("heading", { name: "Hide the amount. Keep the proof." }),
+    page.getByRole("heading", { name: "Private amounts, public proof" }),
   ).toBeVisible();
   expect(
     await page
@@ -294,7 +302,7 @@ test("dark mobile layout and reduced motion remain usable", async ({
   ).toBe("none");
 });
 
-test("landing sections reveal when scrolling and the dark wallet picker opens", async ({
+test("landing headings reveal when scrolling and the light wallet picker opens", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
@@ -307,7 +315,10 @@ test("landing sections reveal when scrolling and the dark wallet picker opens", 
   await expect(privacy).toHaveClass(/will-reveal/);
   await privacy.scrollIntoViewIfNeeded();
   await expect(privacy).toHaveClass(/is-visible/);
-  await expect(privacy).toHaveCSS("opacity", "1");
+  await expect(privacy.locator(".headline-line > span").first()).toHaveCSS(
+    "opacity",
+    "1",
+  );
   await page.locator("header").getByRole("link", { name: "Open app" }).click();
   await page
     .getByRole("button", { name: "Connect wallet", exact: true })
