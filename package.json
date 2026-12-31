@@ -1,0 +1,12 @@
+{
+  "name": "ppay",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": ["packages/contracts", "apps/web"],
+  "engines": {"node": ">=22"},
+  "scripts": {
+    "compile": "npm run compile -w @ppay/contracts",
+    "test": "npm run test -w @ppay/contracts",
+    "preflight": "node scripts/preflight.mjs"
+  }
+}

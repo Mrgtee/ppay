@@ -1,0 +1,6 @@
+{
+  "name":"@ppay/web",
+  "version":"0.1.0",
+  "private":true,
+  "dependencies":{"@zama-fhe/sdk":"3.10.0","viem":"2.58.18"}
+}

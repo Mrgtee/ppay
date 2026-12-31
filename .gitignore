@@ -1,0 +1,16 @@
+node_modules/
+.next/
+out/
+dist/
+coverage/
+artifacts/
+cache/
+types/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.log
+.DS_Store
+.vercel/
