@@ -287,11 +287,7 @@ export default function ActivityPanel() {
             Follow funding, claim verification and recovery directly onchain.
           </p>
         </div>
-        <WalletButton
-          address={wallet.address}
-          connect={wallet.connect}
-          busy={wallet.connecting || busy}
-        />
+        <WalletButton busy={wallet.connecting || busy} />
       </div>
       <DeploymentNotice />
       <div className="panel">

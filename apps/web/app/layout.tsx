@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
+import "@rainbow-me/rainbowkit/styles.css";
+import { WalletProviders } from "../components/wallet-providers";
 import "./globals.css";
 export const metadata: Metadata = {
   title: { default: "Ppay | Pay anyone. Privately.", template: "%s | Ppay" },
@@ -33,7 +35,9 @@ export default async function Layout({
             </Link>
           </div>
         </header>
-        <main>{children}</main>
+        <WalletProviders>
+          <main>{children}</main>
+        </WalletProviders>
         <footer className="site-footer">
           <div>
             <img src="/brand/logo.svg" alt="Ppay" className="footer-logo" />

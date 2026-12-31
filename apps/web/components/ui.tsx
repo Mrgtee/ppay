@@ -1,31 +1,7 @@
 "use client";
-import type { Address, Hex } from "viem";
+import type { Hex } from "viem";
 import { explorer, ESCROW } from "../lib/network";
-export function WalletButton({
-  address,
-  connect,
-  busy,
-}: {
-  address?: Address;
-  connect: () => void;
-  busy: boolean;
-}) {
-  return (
-    <button
-      className="button secondary"
-      type="button"
-      onClick={connect}
-      disabled={busy}
-    >
-      <span className={address ? "status-dot" : ""} />
-      {busy
-        ? "Connecting…"
-        : address
-          ? address.slice(0, 6) + "…" + address.slice(-4)
-          : "Connect wallet"}
-    </button>
-  );
-}
+export { WalletButton } from "./wallet-button";
 export function Notice({
   message,
   kind = "pending",

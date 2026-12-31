@@ -21,7 +21,21 @@
     "format": "prettier --write apps/web/app apps/web/components apps/web/lib/network.ts apps/web/lib/link-crypto.ts apps/web/lib/csv.ts apps/web/next.config.ts apps/web/proxy.ts apps/web/playwright.config.ts apps/web/tests scripts tests"
   },
   "overrides": {
-    "ws@>=8.0.0 <8.23.2": "8.23.4"
+    "ws@>=8.0.0 <8.23.4": "8.23.4",
+    "@walletconnect/ethereum-provider": "2.26.2",
+    "@walletconnect/core": "2.26.2",
+    "@walletconnect/sign-client": "2.26.2",
+    "@walletconnect/universal-provider": "2.26.2",
+    "@walletconnect/utils": "2.26.2",
+    "@walletconnect/types": "2.26.2",
+    "es-toolkit": "1.54.0",
+    "@reown/appkit-wallet": {
+      "zod": "4.6.7"
+    },
+    "css-what": "8.1.0",
+    "uuid": "11.1.1",
+    "semver@>=7.0.0 <7.8.6": "7.8.6",
+    "cuer": "0.0.4"
   },
   "devDependencies": {
     "prettier": "3.10.3"

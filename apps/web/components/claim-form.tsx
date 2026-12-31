@@ -243,11 +243,7 @@ export default function ClaimForm({ id }: { id: string }) {
           <span className="eyebrow">PRIVATE PAYMENT</span>
           <h1>Claim your payment</h1>
         </div>
-        <WalletButton
-          address={wallet.address}
-          connect={wallet.connect}
-          busy={wallet.connecting || busy}
-        />
+        <WalletButton busy={wallet.connecting || busy} />
       </div>
       <DeploymentNotice />
       <div className="panel center">

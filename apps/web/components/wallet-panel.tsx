@@ -127,11 +127,7 @@ export default function WalletPanel() {
           <h1>Wallet</h1>
           <p>Prepare test funds and manage your confidential token balance.</p>
         </div>
-        <WalletButton
-          address={wallet.address}
-          connect={wallet.connect}
-          busy={wallet.connecting || busy}
-        />
+        <WalletButton busy={wallet.connecting || busy} />
       </div>
       <DeploymentNotice />
       <div className="grid">

@@ -328,11 +328,7 @@ export default function SendForm() {
           <h1>Send a payment</h1>
           <p>One person or several. No recipient address needed.</p>
         </div>
-        <WalletButton
-          address={wallet.address}
-          connect={wallet.connect}
-          busy={wallet.connecting || busy}
-        />
+        <WalletButton busy={wallet.connecting || busy} />
       </div>
       <DeploymentNotice />
       <Notice message={wallet.error} kind="error" />

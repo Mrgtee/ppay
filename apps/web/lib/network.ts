@@ -1,7 +1,6 @@
 import {
   createPublicClient,
   createWalletClient,
-  custom,
   http,
   getAddress,
   isAddress,
@@ -9,7 +8,6 @@ import {
   formatUnits,
   parseUnits,
   type Address,
-  type EIP1193Provider,
   type Hex,
   type WalletClient,
 } from "viem";
@@ -80,56 +78,37 @@ export function money(units: bigint) {
     whole.replace(/\B(?=(\d{3})+(?!\d))/g, ",") + "." + decimal.padEnd(2, "0")
   );
 }
-export function walletProvider() {
-  return (window as Window & { ethereum?: EIP1193Provider }).ethereum;
-}
-export async function connectWallet(): Promise<Address> {
-  const provider = walletProvider();
-  if (!provider)
-    throw Error(
-      "Install a compatible wallet such as MetaMask, then open Ppay again.",
-    );
-  const accounts = await provider.request({ method: "eth_requestAccounts" });
-  if (!accounts.length) throw Error("No wallet selected.");
-  await switchNetwork(provider);
-  return getAddress(accounts[0]);
-}
-export async function switchNetwork(provider: EIP1193Provider) {
-  const current = await provider.request({ method: "eth_chainId" });
-  if (current === "0x61") return;
-  try {
-    await provider.request({
-      method: "wallet_switchEthereumChain",
-      params: [{ chainId: "0x61" }],
-    });
-  } catch (error) {
-    if ((error as { code?: number }).code !== 4902) throw error;
-    await provider.request({
-      method: "wallet_addEthereumChain",
-      params: [
-        {
-          chainId: "0x61",
-          chainName: "BNB Smart Chain Testnet",
-          nativeCurrency: { name: "Test BNB", symbol: "tBNB", decimals: 18 },
-          rpcUrls: [RPC],
-          blockExplorerUrls: ["https://testnet.bscscan.com"],
-        },
-      ],
-    });
-  }
-}
 export async function getWallet(address: Address) {
-  const provider = walletProvider();
-  if (!provider) throw Error("Connect a compatible wallet.");
-  const accounts = await provider.request({ method: "eth_accounts" });
-  if (!accounts.some((a) => a.toLowerCase() === address.toLowerCase()))
+  const [{ getAccount, getWalletClient }, { walletConfig }] = await Promise.all(
+    [import("wagmi/actions"), import("./wallet-config")],
+  );
+  const selected = getAccount(walletConfig);
+  if (
+    !selected.isConnected ||
+    !selected.connector ||
+    !selected.address ||
+    selected.address.toLowerCase() !== address.toLowerCase()
+  ) {
     throw Error("Your connected wallet changed. Connect it again.");
-  await switchNetwork(provider);
-  return createWalletClient({
+  }
+  if (selected.chainId !== bscTestnet.id)
+    throw Error("Switch your wallet to BSC testnet first.");
+  const wallet = await getWalletClient(walletConfig, {
     account: address,
-    chain: bscTestnet,
-    transport: custom(provider),
+    chainId: bscTestnet.id,
+    connector: selected.connector,
   });
+  const current = getAccount(walletConfig);
+  if (
+    current.connector?.uid !== selected.connector.uid ||
+    current.address?.toLowerCase() !== address.toLowerCase() ||
+    (await wallet.getChainId()) !== bscTestnet.id
+  ) {
+    throw Error(
+      "Your connected wallet or network changed. Check your wallet before continuing.",
+    );
+  }
+  return wallet;
 }
 export async function getSdk(walletClient: WalletClient) {
   const [{ ZamaSDK }, { web }, { createConfig }, { bscTestnet: fheChain }] =

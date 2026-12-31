@@ -26,6 +26,11 @@ const config: NextConfig = {
   },
   webpack(config) {
     config.experiments = { ...config.experiments, asyncWebAssembly: true };
+    // MetaMask's web SDK includes an optional React Native storage branch.
+    config.resolve.alias = {
+      ...config.resolve.alias,
+      "@react-native-async-storage/async-storage": false,
+    };
     return config;
   },
 };
