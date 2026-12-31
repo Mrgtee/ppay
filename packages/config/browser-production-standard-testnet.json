@@ -1,0 +1,59 @@
+{
+  "chainId": 97,
+  "origin": "https://ppay-blond.vercel.app",
+  "senderActivityVerified": true,
+  "recipientActivityVerified": true,
+  "amount": "0.23 mock cUSDC",
+  "paymentId": "0x854e27d92ff9915b5cc742a99cedcab48c4adbe13a2eb65caddf32ea7bf30ac4",
+  "funded": true,
+  "claimed": true,
+  "fragmentRemoved": true,
+  "credentialLeakDetected": false,
+  "protectedMode": false,
+  "transactions": [
+    {
+      "sender": "0xDE07cc401609Ea391019d0A6F31d19BD3bFf5b35",
+      "hash": "0xa69f8cdcf4643d9698feed3a2407c6a698a6feff877980cc1c89291d36d68222",
+      "block": 151604710,
+      "gas": "34110",
+      "status": "success"
+    },
+    {
+      "sender": "0xDE07cc401609Ea391019d0A6F31d19BD3bFf5b35",
+      "hash": "0x18034517a751bbcb21fe6a763f3e626377a65177f02e325307ed7e9ebd030160",
+      "block": 151604757,
+      "gas": "1140548",
+      "status": "success"
+    },
+    {
+      "sender": "0xDE07cc401609Ea391019d0A6F31d19BD3bFf5b35",
+      "hash": "0xaa13549a0ef0a354cdffb1b7646d86409e75b27fd52f789deca06151a2bb63b6",
+      "block": 151604783,
+      "gas": "372737",
+      "status": "success"
+    },
+    {
+      "sender": "0x38aF467a21Dc7F9E2d1Cf2Df0a8DAC04faAC4b3C",
+      "hash": "0xcb76b58cd74add4a8c284e1c6de81268262cb63ac932a8717bf257cc8222c991",
+      "block": 151604813,
+      "gas": "708114",
+      "status": "success"
+    },
+    {
+      "sender": "0x38aF467a21Dc7F9E2d1Cf2Df0a8DAC04faAC4b3C",
+      "hash": "0x68bb26ef93294d19ca3caa45cd5d578d86cd8e1bea4808e91f86c5852cfb4634",
+      "block": 151604839,
+      "gas": "375264",
+      "status": "success"
+    }
+  ],
+  "walletInterface": "Local EIP-1193 test adapter; real testnet transactions",
+  "activityVerified": true,
+  "signedReceiptVerified": true,
+  "payer": "0xDE07cc401609Ea391019d0A6F31d19BD3bFf5b35",
+  "recipient": "0x38aF467a21Dc7F9E2d1Cf2Df0a8DAC04faAC4b3C",
+  "independentChainVerification": true,
+  "claimedState": 4,
+  "fundedBatchState": 2,
+  "reopenedClaimShowsFinalState": true
+}

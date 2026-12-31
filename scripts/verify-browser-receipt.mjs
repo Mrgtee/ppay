@@ -7,10 +7,21 @@ const file = process.env.PPAY_TEST_WALLETS_FILE;
 if (!file) throw Error("Provide a dedicated testnet wallet fixture.");
 const keys = JSON.parse(await readFile(file, "utf8"));
 const account = privateKeyToAccount(keys.recipientKeys[0]);
-const path = new URL(
-  "../packages/config/browser-protected-testnet.json",
-  import.meta.url,
-);
+const origin = process.env.PPAY_TEST_ORIGIN || "http://127.0.0.1:3100";
+const targetUrl = new URL(origin);
+if (
+  targetUrl.origin !== origin ||
+  !(
+    origin === "http://127.0.0.1:3100" ||
+    (targetUrl.protocol === "https:" &&
+      targetUrl.hostname.endsWith(".vercel.app"))
+  )
+)
+  throw Error("Use local or verified Vercel origin.");
+const report = process.env.PPAY_TEST_REPORT || "browser-protected-testnet.json";
+if (!/^browser-[a-z0-9-]+-testnet\.json$/.test(report))
+  throw Error("Invalid report filename.");
+const path = new URL("../packages/config/" + report, import.meta.url);
 const evidence = JSON.parse(await readFile(path, "utf8"));
 const manifest = JSON.parse(
   await readFile(
@@ -24,7 +35,8 @@ const client = createPublicClient({
 });
 if (
   (await client.getChainId()) !== 97 ||
-  account.address.toLowerCase() !== evidence.recipient.toLowerCase()
+  account.address.toLowerCase() !==
+    (evidence.recipient || evidence.transactions.at(-1).sender).toLowerCase()
 )
   throw Error("Wrong testnet or test account.");
 const browser = await chromium.launch({ headless: true });
@@ -77,7 +89,7 @@ try {
       },
     });
   });
-  await page.goto("http://127.0.0.1:3100/activity");
+  await page.goto(origin + "/activity");
   await page.getByLabel("Look up batch or payment ID").fill(evidence.paymentId);
   await page.getByRole("button", { name: "Look up", exact: true }).click();
   await page.getByText("Claimed", { exact: true }).waitFor({ timeout: 30000 });

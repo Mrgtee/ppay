@@ -1,0 +1,72 @@
+{
+  "chainId": 97,
+  "origin": "https://ppay-blond.vercel.app",
+  "senderActivityVerified": true,
+  "recipientActivityVerified": true,
+  "amount": "0.23 mock cUSDC",
+  "paymentId": "0xc4bd86f8853dfb0e0709f2ed49f7292b7aceeb48ddf6c5744fee8662cc07861b",
+  "funded": true,
+  "claimed": true,
+  "fragmentRemoved": true,
+  "credentialLeakDetected": false,
+  "protectedMode": true,
+  "transactions": [
+    {
+      "sender": "0xDE07cc401609Ea391019d0A6F31d19BD3bFf5b35",
+      "hash": "0x617b1df17b971f688ebd277d4a9af24af396f22b7bfcb949bab4eeeb41dbbb2d",
+      "block": 151604869,
+      "gas": "52575",
+      "status": "success"
+    },
+    {
+      "sender": "0xDE07cc401609Ea391019d0A6F31d19BD3bFf5b35",
+      "hash": "0xa4749b4d7ff43225205dfa604f4fba9849c84a8a27fd0841d2ea7f3cfb2cf043",
+      "block": 151604883,
+      "gas": "46892",
+      "status": "success"
+    },
+    {
+      "sender": "0xDE07cc401609Ea391019d0A6F31d19BD3bFf5b35",
+      "hash": "0x18187781fc861148d85a2f396cec6569188ae19fcdcf2d0fb738947322d599f0",
+      "block": 151604895,
+      "gas": "349560",
+      "status": "success"
+    },
+    {
+      "sender": "0xDE07cc401609Ea391019d0A6F31d19BD3bFf5b35",
+      "hash": "0xe1969f231332f3f3d6bb7cab54d114c80021e3e19b5bc0ff4806a78ebe40c0f6",
+      "block": 151604942,
+      "gas": "1140548",
+      "status": "success"
+    },
+    {
+      "sender": "0xDE07cc401609Ea391019d0A6F31d19BD3bFf5b35",
+      "hash": "0x518a180b49ed2964e8ef34205cd962b7749fc285d47b18ca3ee08c6e5b5f8bf1",
+      "block": 151604968,
+      "gas": "372725",
+      "status": "success"
+    },
+    {
+      "sender": "0x38aF467a21Dc7F9E2d1Cf2Df0a8DAC04faAC4b3C",
+      "hash": "0x695745efa45cc32363b0fa440f748090af449963292e6bda558b4dd43acbbc83",
+      "block": 151604995,
+      "gas": "708114",
+      "status": "success"
+    },
+    {
+      "sender": "0x38aF467a21Dc7F9E2d1Cf2Df0a8DAC04faAC4b3C",
+      "hash": "0x01b222debd3a862d8e33eec678df119bae6a0ee9b320e28bb6306a80abf3b64e",
+      "block": 151605021,
+      "gas": "375228",
+      "status": "success"
+    }
+  ],
+  "walletInterface": "Local EIP-1193 test adapter; real testnet transactions",
+  "activityVerified": true,
+  "signedReceiptVerified": true,
+  "payer": "0xDE07cc401609Ea391019d0A6F31d19BD3bFf5b35",
+  "recipient": "0x38aF467a21Dc7F9E2d1Cf2Df0a8DAC04faAC4b3C",
+  "independentChainVerification": true,
+  "claimedState": 4,
+  "fundedBatchState": 2
+}

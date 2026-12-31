@@ -1,7 +1,7 @@
 // Dedicated BSC testnet accounts only. The browser sees a test EIP-1193 interface;
 // signing stays in this Node process. No private key is injected into the product.
 import { chromium } from "@playwright/test";
-import { readFile, writeFile } from "node:fs/promises";
+import { readFile, writeFile, access } from "node:fs/promises";
 import { createWalletClient, createPublicClient, http } from "viem";
 import { bscTestnet } from "viem/chains";
 import { privateKeyToAccount } from "viem/accounts";
@@ -30,7 +30,41 @@ const allowed = new Set([
   "0xf468c93b4f9c5fc72698d0674b7c5c61ced124dc",
 ]);
 const browser = await chromium.launch({ headless: true });
-const origin = "http://127.0.0.1:3100";
+const origin = process.env.PPAY_TEST_ORIGIN || "http://127.0.0.1:3100";
+const targetUrl = new URL(origin);
+if (
+  targetUrl.origin !== origin ||
+  !(
+    origin === "http://127.0.0.1:3100" ||
+    (targetUrl.protocol === "https:" &&
+      targetUrl.hostname.endsWith(".vercel.app"))
+  )
+)
+  throw Error("Use the local or verified HTTPS Vercel preview origin.");
+const reportName = process.env.PPAY_TEST_REPORT;
+if (reportName && !/^browser-[a-z0-9-]+-testnet\.json$/.test(reportName))
+  throw Error("Invalid test evidence filename.");
+const defaultReport =
+  process.env.PPAY_TEST_PROTECTED === "1"
+    ? "browser-protected-testnet.json"
+    : "browser-testnet.json";
+const evidencePath = new URL(
+  "../packages/config/" + (reportName || defaultReport),
+  import.meta.url,
+);
+try {
+  await access(evidencePath);
+  throw Error("Evidence already exists; check before running a fresh payment.");
+} catch (error) {
+  if (error.code !== "ENOENT") throw error;
+}
+const pendingPath = process.env.PPAY_TEST_PENDING_LOG;
+if (pendingPath)
+  await writeFile(
+    pendingPath,
+    JSON.stringify({ origin, transactions: [] }, null, 2) + "\n",
+    { flag: "wx", mode: 0o600 },
+  );
 const txs = [];
 const diagnostics = [];
 const earlierRequests = [];
@@ -72,6 +106,11 @@ async function makePage(account) {
           value: 0n,
         });
         txs.push({ sender: account.address, hash });
+        if (pendingPath)
+          await writeFile(
+            pendingPath,
+            JSON.stringify({ origin, transactions: txs }, null, 2) + "\n",
+          );
         console.log("Browser submitted", hash);
         return hash;
       }
@@ -275,10 +314,29 @@ try {
       "Activity independently confirmed and decrypted receipt amount.",
     );
   }
+  await a.page.goto(origin + "/activity");
+  await a.page
+    .getByLabel("Look up batch or payment ID")
+    .fill(link.pathname.split("/").at(-1));
+  await a.page.getByRole("button", { name: "Look up", exact: true }).click();
+  await a.page
+    .getByText("Claimed", { exact: true })
+    .waitFor({ timeout: 30000 });
+  await a.page.getByRole("button", { name: "Reveal amount" }).click();
+  await a.page
+    .locator(".activity-amount")
+    .filter({ hasText: "0.23 cUSDC" })
+    .waitFor({ timeout: 60000 });
+  console.log(
+    "Sender activity independently confirmed the claimed payment and decrypted amount.",
+  );
   if (leak || b.page.url().includes(secret))
     throw Error("Claim credential was not confined to browser memory.");
   const evidence = {
     chainId: 97,
+    origin,
+    senderActivityVerified: true,
+    recipientActivityVerified: protectedMode,
     amount: "0.23 mock cUSDC",
     paymentId: link.pathname.split("/").at(-1),
     funded: true,
@@ -289,16 +347,9 @@ try {
     transactions: txs,
     walletInterface: "Local EIP-1193 test adapter; real testnet transactions",
   };
-  await writeFile(
-    new URL(
-      protectedMode
-        ? "../packages/config/browser-protected-testnet.json"
-        : "../packages/config/browser-testnet.json",
-      import.meta.url,
-    ),
-    JSON.stringify(evidence, null, 2) + "\n",
-    { flag: "wx" },
-  );
+  await writeFile(evidencePath, JSON.stringify(evidence, null, 2) + "\n", {
+    flag: "wx",
+  });
   console.log(
     "Browser send, copy, reveal and claim passed. No credential leak.",
   );
