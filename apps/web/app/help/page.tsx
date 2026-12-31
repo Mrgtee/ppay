@@ -40,6 +40,14 @@ export default function Help() {
           needs tBNB to cover network fees. Do not claim directly to an exchange
           or any wallet that cannot manage confidential tokens.
         </p>
+        <h2>Withdraw a confidential balance</h2>
+        <p>
+          In Wallet, you can convert cUSDC back to ordinary mock USDC in your
+          connected wallet. The amount withdrawn becomes public. Confirm that
+          you understand this before proceeding. If the withdrawal is
+          interrupted, resume the original unwrap transaction in Wallet rather
+          than withdrawing a second time.
+        </p>
         <h2>Recover an unclaimed payment</h2>
         <p>
           After expiry, the original sender can recover unused funds in

@@ -1,0 +1,37 @@
+{
+  "chainId": 97,
+  "origin": "http://127.0.0.1:3100",
+  "token": "0xbd875fbc6048461f703691793049da082cef9e78",
+  "recipient": "0x38af467a21dc7f9e2d1cf2df0a8dac04faac4b3c",
+  "syntheticWithdrawalAmount": "0.05 mock USDC",
+  "ordinaryBalanceBefore": "0",
+  "ordinaryBalanceAfter": "50000",
+  "ordinaryBalanceIncrease": "50000",
+  "disclosureRequired": true,
+  "finalizationInterrupted": true,
+  "pendingHashRestoredAfterReload": true,
+  "publicFinalizationRecognizedAfterResume": true,
+  "finalizationSubmittedByAnotherAccount": true,
+  "requestId": "0x6dc930cf89f49d7d4f8cba8f6d4fba26964103a12fff00000000000000610500",
+  "transactions": [
+    {
+      "hash": "0x5ab5d9ab62e463c8bcd3013efb09fa278ce3fb822d0591baa20b2c91aea419b1",
+      "block": 151629938,
+      "status": "success",
+      "gas": "598521",
+      "sender": "0x38af467a21dc7f9e2d1cf2df0a8dac04faac4b3c"
+    },
+    {
+      "hash": "0xf9ade0636854720ac16b40d3eb907c569db3309669e92ff0e67e3724b07ffb9f",
+      "block": 151629966,
+      "status": "success",
+      "gas": "423665",
+      "sender": "0x92c7aa46dbf0cc9c6d77782c579f8c2f77e41028"
+    }
+  ],
+  "independentBalanceVerified": true,
+  "verificationNote": "The original browser rehearsal reached the confirmed withdrawal and re-revealed the confidential balance. Its last assertion incorrectly required two wallet-submitted transactions. A separate read-only check matched the independently submitted finalization event to the original request ID and confirmed the 0.05 mock USDC increase across the two receipts. No additional withdrawal was submitted.",
+  "readOnlyReplayVerified": true,
+  "finalizationExplorerLinkVerified": true,
+  "additionalTransactionDuringReplay": false
+}

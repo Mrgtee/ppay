@@ -201,6 +201,17 @@ test("wallet picker connects the selected EIP-6963 provider", async ({
   const selected = page.getByRole("button", { name: /0x1111/i });
   await expect(selected).toBeVisible({ timeout: 30000 });
   await expect(page.getByRole("button", { name: /0x2222/i })).toHaveCount(0);
+  const withdrawal = page.getByRole("button", { name: "Withdraw mock USDC" });
+  await page.getByLabel("Amount to withdraw").fill("0.05");
+  await expect(withdrawal).toBeDisabled();
+  await page
+    .getByLabel("I understand the withdrawn amount will be public.")
+    .check();
+  await expect(withdrawal).toBeEnabled();
+  await page
+    .getByLabel("I understand the withdrawn amount will be public.")
+    .uncheck();
+  await expect(withdrawal).toBeDisabled();
   await selected.click();
   await expect(page.getByRole("button", { name: /disconnect/i })).toBeVisible();
 });
