@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 
 const appLinks = [
   { href: "/send", label: "Send" },
+  { href: "/collect", label: "Collect" },
   { href: "/activity", label: "Activity" },
   { href: "/wallet", label: "Wallet" },
   { href: "/help", label: "Help" },
@@ -82,7 +83,12 @@ export function SiteHeader() {
               <Link
                 key={href}
                 href={href}
-                aria-current={pathname === href ? "page" : undefined}
+                aria-current={
+                  pathname === href ||
+                  (href === "/collect" && pathname.startsWith("/collect/"))
+                    ? "page"
+                    : undefined
+                }
               >
                 {label}
               </Link>

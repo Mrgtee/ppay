@@ -9,7 +9,7 @@ import "./experience.css";
 export const metadata: Metadata = {
   title: { default: "Ppay | Pay anyone privately", template: "%s | Ppay" },
   description:
-    "Send confidential testnet stablecoin payments through individual links.",
+    "Send confidential stablecoin payments or collect funds toward a shared target on BNB Smart Chain testnet.",
   icons: { icon: "/favicon.svg", apple: "/apple-touch-icon.png" },
 };
 export default async function Layout({
@@ -31,7 +31,7 @@ export default async function Layout({
         <footer className="site-footer">
           <div>
             <img src="/brand/logo.svg" alt="Ppay" className="footer-logo" />
-            <p>Pay anyone privately</p>
+            <p>Send and collect privately</p>
           </div>
           <div>
             <span className="footer-label">Powered by Zama · BNB Chain</span>

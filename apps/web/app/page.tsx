@@ -39,17 +39,17 @@ export default function Home() {
               </span>
             </h1>
             <p>
-              Send stablecoins by link without asking for a wallet address
-              first. Keep the payment amount confidential while settlement stays
+              Send stablecoins by link or pool funds with a shared collection.
+              Keep individual amounts confidential while settlement stays
               verifiable.
             </p>
             <div className="hero-actions">
               <Link className="button primary" href="/send">
                 Create a payment <span aria-hidden="true">↗</span>
               </Link>
-              <a className="hero-text-link" href="#how-it-works">
-                See how it works <span aria-hidden="true">↓</span>
-              </a>
+              <Link className="hero-text-link" href="/collect">
+                Start a collection <span aria-hidden="true">↗</span>
+              </Link>
             </div>
             <div className="hero-trust">
               <span>
@@ -171,11 +171,72 @@ export default function Home() {
           </div>
         </div>
       </section>
+      <section className="landing-section collect-landing" id="collect">
+        <div className="landing-inner how-layout">
+          <div className="section-intro" data-reveal>
+            <span className="section-index">
+              <span>02</span> Ppay Collect
+            </span>
+            <h2>
+              <span className="headline-line">
+                <span>Fund a shared goal</span>
+              </span>{" "}
+              <span className="headline-line">
+                <span>without revealing amounts</span>
+              </span>
+            </h2>
+            <p>
+              When several organisations co-fund a security audit or shared
+              purchase, each can contribute according to its own budget without
+              publishing its financial commitment. One collection link, one
+              deadline and a transparent final decision.
+            </p>
+            <Link className="button primary" href="/collect">
+              Create a collection <span aria-hidden="true">↗</span>
+            </Link>
+          </div>
+          <div className="collect-landing-diagram" data-reveal>
+            <div className="collect-diagram-label">
+              CONFIDENTIAL FUNDING / ZAMA FHE
+            </div>
+            <div className="collect-diagram">
+              <div>
+                <span>Contributor A</span>
+                <b>•••• cUSDC</b>
+              </div>
+              <div>
+                <span>Contributor B</span>
+                <b>•••• cUSDC</b>
+              </div>
+              <div className="collect-pool">
+                <span>Encrypted total vs encrypted target</span>
+                <b>Verified at deadline</b>
+              </div>
+            </div>
+            <div className="collect-outcomes">
+              <div>
+                <span>TARGET REACHED</span>
+                <strong>Pool released</strong>
+                <p>Beneficiary withdraws the confidential total.</p>
+              </div>
+              <div>
+                <span>TARGET MISSED</span>
+                <strong>Individual refunds</strong>
+                <p>Each contributor recovers their own funds.</p>
+              </div>
+            </div>
+            <p className="small">
+              Illustration of contract logic. Wallets, deadlines and outcomes
+              are public.
+            </p>
+          </div>
+        </div>
+      </section>
       <section className="landing-section product-section" id="product">
         <div className="landing-inner">
           <div className="product-head section-intro" data-reveal>
             <span className="section-index">
-              <span>02</span> Inside Ppay
+              <span>03</span> Inside Ppay
             </span>
             <h2>
               <span className="headline-line">
@@ -257,7 +318,7 @@ export default function Home() {
           </div>
           <div className="section-intro" data-reveal>
             <span className="section-index">
-              <span>03</span> Privacy, explained
+              <span>04</span> Privacy, explained
             </span>
             <h2>
               <span className="headline-line">
@@ -271,18 +332,23 @@ export default function Home() {
               Zama encrypts the amounts in your browser. The contract can add
               them together, check funding and settle payments without revealing
               the numbers. The sender can reveal each allocation; a link holder
-              can reveal only their own payment.
+              can reveal only their own payment. In Collect, contributors can
+              reveal their own credited total and only the successful
+              beneficiary can reveal the aggregate.
             </p>
             <div className="privacy-facts">
               <div>
                 <strong>Encrypted</strong>
-                <span>Payment amounts and confidential token balances.</span>
+                <span>
+                  Payment amounts, collection targets, contributions and
+                  confidential token balances.
+                </span>
               </div>
               <div>
                 <strong>Public</strong>
                 <span>
                   Wallet addresses, fees, timing, batch size and settlement
-                  status.
+                  status, collection deadlines and outcomes.
                 </span>
               </div>
             </div>
@@ -296,11 +362,11 @@ export default function Home() {
         <div className="landing-inner end-panel" data-reveal>
           <div>
             <span className="section-index">
-              <span>04</span> Try Ppay
+              <span>05</span> Try Ppay
             </span>
             <h2>
               <span className="headline-line">
-                <span>Send your first link</span>
+                <span>Send or collect privately</span>
               </span>
             </h2>
             <p>

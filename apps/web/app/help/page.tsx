@@ -55,6 +55,34 @@ export default function Help() {
           original destination. Verify its status rather than attempting a new
           payment.
         </p>
+        <h2>Collect funds privately</h2>
+        <p>
+          Use{" "}
+          <Link href="/collect" className="text-link">
+            Collect
+          </Link>{" "}
+          to set a target and a fixed deadline, then share the collection link.
+          Your connected wallet is the beneficiary. Each participant funds their
+          contribution from their own confidential balance. After the deadline,
+          any connected wallet can request and verify the signed yes/no outcome.
+          If successful, only the beneficiary can withdraw the pool. Otherwise,
+          each contributing wallet requests and verifies its own refund.
+        </p>
+        <p>
+          Your target and contributions stay encrypted. A contributor can reveal
+          only their own credited amount; the beneficiary may reveal the
+          aggregate after success, not each contribution. If verification is
+          unavailable for seven days after the deadline, anyone can open
+          refunds. A pending transfer must be verified before retrying its
+          unpaid remainder.
+        </p>
+        <p>
+          There is no live public progress bar. Wallet addresses, transaction
+          activity, deadline and final outcome remain public. A small group,
+          colluding participants or someone who knows the conversion amounts may
+          infer contributions. Ppay does not hide identities or prevent
+          participants from sharing what they know.
+        </p>
         <h2>What is private?</h2>
         <ul>
           <li>

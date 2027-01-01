@@ -35,6 +35,7 @@ function CollectWorkspace() {
   const [target, setTarget] = useState("");
   const [duration, setDuration] = useState("86400");
   const [lookup, setLookup] = useState("");
+  const [lookupError, setLookupError] = useState("");
   const [review, setReview] = useState(false);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
@@ -183,7 +184,7 @@ function CollectWorkspace() {
         ? (value.split("/").pop()?.split(/[?#]/)[0] ?? "")
         : value;
     if (!isCollectionId(id)) {
-      setError("Enter a full collection ID or collection link.");
+      setLookupError("Enter a full collection ID or collection link.");
       return;
     }
     router.push("/collect/" + id);
@@ -354,7 +355,10 @@ function CollectWorkspace() {
             <input
               id="collection-lookup"
               value={lookup}
-              onChange={(e) => setLookup(e.target.value)}
+              onChange={(e) => {
+                setLookup(e.target.value);
+                setLookupError("");
+              }}
               placeholder="Paste a collection link or 0x… ID"
             />
           </div>
@@ -362,6 +366,7 @@ function CollectWorkspace() {
             Open collection
           </button>
         </div>
+        <Notice message={lookupError} kind="error" />
         {entries.map(({ id, state }) => (
           <Link key={id} href={"/collect/" + id} className="collect-list-row">
             <span>
