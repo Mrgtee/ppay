@@ -63,6 +63,12 @@ The initial test harness expected both transactions to be submitted by the recip
 - [Finalization](https://testnet.bscscan.com/tx/0xf9ade0636854720ac16b40d3eb907c569db3309669e92ff0e67e3724b07ffb9f)
 - [Withdrawal report](../packages/config/browser-withdrawal-testnet.json)
 
+## 1 January UI and settlement feed update
+
+The redesigned landing and send pages display successful public transfer-verification events from the escrow. On the local production build the reader retrieved chain head 151866308 and independently confirmed the two filmed settlement receipts. The response contained payment IDs, transaction hashes and block numbers; no confidential amounts, link credentials or wallet addresses. Earlier verified receipts are identified as such when the recent event window has no completed transfers. If neither source can be verified, an unavailable or empty state appears instead of invented data.
+
+The production build, eight contract tests, four link-security tests and sixteen browser tests passed locally, including the real public payment lookup, responsive layouts, wallet selection, scroll reveals and settlement-feed fallback. No testnet payment was sent during this read-only redesign verification.
+
 ## Reproduce checks
 
 Use the app with a connected compatible testnet wallet, or run the read-only browser checks locally with:

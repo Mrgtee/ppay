@@ -12,6 +12,8 @@ Built for the **Zama Confidential Onchain Finance** track of the BNB Chain Priva
 
 ## Try Ppay
 
+The home page and payment workspace display public settlement events read from the escrow contract. The feed refreshes every minute, checks completed transfers in a bounded recent block window and re-verifies earlier recorded transactions when no recent events are available. It never requests decryption or displays payment amounts, wallet addresses or private link credentials. The interface distinguishes earlier evidence and network unavailability from recent activity.
+
 Watch the [2-minute walkthrough](https://youtu.be/5LOUTOlXbMY), then [inspect the first payment shown in the video](https://www.ppay.fun/activity?payment=0x7d43b668aab22b1d09d44ffedbccc8403935f3e4e1341eb6e8af3cda27205c9f). Select **Look up**. Its status is public, but its amount is hidden. You do not need a wallet for this check.
 
 To send and receive a new payment, use two different testnet wallets:
@@ -142,7 +144,7 @@ npx playwright install chromium
 npm run test:browser -w @ppay/web
 ```
 
-Eight contract tests cover encrypted allocation isolation, funding failure, authorization, proof replay, partial transfers and expiry recovery. Four link cryptography tests check credential round-trips, wrong unlock codes, invalid payment IDs and tampered ciphertext. Fourteen browser tests cover amount and CSV input, protected credential isolation, wallet selection, claim and payment validation, responsive layouts, withdrawal disclosure, and public status without unauthorized decryption controls. The local FHE tests and browser fixtures are separate from the real testnet evidence above.
+Eight contract tests cover encrypted allocation isolation, funding failure, authorization, proof replay, partial transfers and expiry recovery. Four link cryptography tests check credential round-trips, wrong unlock codes, invalid payment IDs and tampered ciphertext. Sixteen browser tests cover amount and CSV input, protected credential isolation, wallet selection, claim and payment validation, responsive layouts, withdrawal disclosure, public status without unauthorized decryption controls, settlement-feed rendering and provider-outage handling. The local FHE tests and browser fixtures are separate from the real testnet evidence above.
 
 [GitHub CI](https://github.com/Mrgtee/ppay/actions) runs the contract, cryptography, TypeScript, build and browser checks. See [network integration](docs/integration.md) for testnet configuration and preflight details.
 

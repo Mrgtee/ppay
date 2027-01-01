@@ -421,3 +421,67 @@ test("public proof lookup shows settlement without revealing a payment amount", 
     page.getByRole("button", { name: "Download signed receipt" }),
   ).toHaveCount(0);
 });
+
+test("public settlement feed shows verified proof without wallet or plaintext amount", async ({
+  page,
+}) => {
+  const paymentId =
+    "0x7d43b668aab22b1d09d44ffedbccc8403935f3e4e1341eb6e8af3cda27205c9f";
+  const transactionHash =
+    "0x999e22891dfdda8775e99a912fd280b73afbcacdeab2a0cd4ded02944ea6394d";
+  await page.route("**/api/settlements", (route) =>
+    route.fulfill({
+      json: {
+        entries: [{ paymentId, transactionHash, block: "151634628" }],
+        source: "recorded",
+        latestBlock: "151700000",
+        checkedAt: "2027-01-01T00:00:00.000Z",
+      },
+    }),
+  );
+  await page.goto("/");
+  const feed = page.getByRole("region", { name: "Public settlement activity" });
+  await expect(
+    feed.getByText("Earlier verified testnet activity"),
+  ).toBeVisible();
+  await expect(feed.getByText("Transfer verified")).toBeVisible();
+  await expect(feed.getByLabel("Confidential amount")).toBeVisible();
+  await expect(
+    feed.locator("a[href='/activity?payment=" + paymentId + "']"),
+  ).toHaveCount(1);
+  await expect(feed.getByRole("link", { name: "Explorer" })).toHaveAttribute(
+    "href",
+    "https://testnet.bscscan.com/tx/" + transactionHash,
+  );
+  await expect(page.locator(".product-frame img")).toHaveCount(2);
+  await page.locator("#how-it-works").scrollIntoViewIfNeeded();
+  await expect(page.locator(".flow-steps")).toHaveCSS("opacity", "1");
+  await page.locator("#privacy .privacy-visual").scrollIntoViewIfNeeded();
+  await expect(page.locator(".privacy-visual")).toHaveCSS("opacity", "1");
+  await page.goto("/send");
+  await expect(
+    page.getByRole("region", { name: "Public settlement activity" }),
+  ).toBeVisible();
+});
+
+test("settlement feed does not fabricate rows during a provider outage", async ({
+  page,
+}) => {
+  await page.route("**/api/settlements", (route) =>
+    route.fulfill({
+      json: {
+        entries: [],
+        source: "unavailable",
+        latestBlock: null,
+        checkedAt: "2027-01-01T00:00:00.000Z",
+      },
+    }),
+  );
+  await page.goto("/");
+  const feed = page.getByRole("region", { name: "Public settlement activity" });
+  await expect(feed.getByText("Network temporarily unavailable")).toBeVisible();
+  await expect(feed.getByText("Transfer verified")).toHaveCount(0);
+  await expect(
+    feed.getByRole("link", { name: "Verified contract" }),
+  ).toBeVisible();
+});
