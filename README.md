@@ -27,7 +27,7 @@ Watch the [2-minute walkthrough](https://youtu.be/5LOUTOlXbMY), then [inspect th
 To send and receive a new payment, use two different testnet wallets:
 
 1. In [Wallet](https://www.ppay.fun/wallet), connect the sender's wallet through RainbowKit or an installed wallet. Switch to BNB Smart Chain testnet (chain ID 97) and get free tBNB from a [testnet faucet](https://docs.bnbchain.org/bnb-smart-chain/developers/faucet/). Mint mock USDC and shield it into confidential cUSDC. You can reveal your balance with a wallet signature.
-2. Open **Send**. Enter an amount or choose **Multiple payments** (up to 10 links). You can also import a CSV with columns `label,amount`. Set an expiry, review the batch and fund it. Your wallet may ask for temporary token operator approval, funding and final verification.
+2. Open **Send**. Enter an amount or choose **Multiple payments** (up to 10 links). You can also import a CSV with columns `label,amount`. Set an expiry, review the batch and fund it. After encrypting the amounts, Ppay requests a fresh 15-minute token operator approval, then funding and final verification.
 3. Once funding is verified, copy each link or show its QR code. For extra protection, enable an unlock code and share it separately. Keep the tab open until you have saved all the links.
 4. Open a link in a separate browser or device. Unlock it if protected, reveal the amount, connect the recipient's testnet wallet and claim. The recipient also needs tBNB for transaction fees.
 5. Use **Activity** to check settlement, reveal amounts as the sender or recipient and download a signed receipt. Unclaimed payments can be recovered by the original sender after expiry.
@@ -39,7 +39,7 @@ If a transaction is waiting for verification, resume it in Activity instead of c
 
 1. Prepare mock cUSDC and a little tBNB in **Wallet**, then open [Collect](https://www.ppay.fun/collect).
 2. The organiser enters a positive target (up to 1,000,000 mock cUSDC) and a funding window. Their connected wallet becomes the fixed beneficiary. Review and confirm; copy the public collection link.
-3. Share the link and the agreed funding purpose with participants. Each contributor opens it in their own browser, connects their own testnet wallet, enters an amount and confirms the encrypted contribution. They may contribute more than once. The amount actually credited can be revealed by that wallet, since a token transfer may move less than requested.
+3. Share the link and the agreed funding purpose with participants. Each contributor opens it in their own browser, connects their own testnet wallet, enters an amount, confirms a fresh 15-minute operator approval after encryption, and submits the confidential contribution. They may contribute more than once. The amount actually credited can be revealed by that wallet, since a token transfer may move less than requested.
 4. At the deadline, any connected wallet can close the collection and submit Zama's signed yes/no result. There is no early threshold check or public progress bar.
 5. If the target is met, the beneficiary reveals the aggregate and withdraws the confidential pool. Verify the payout onchain. If it fails, contributors return with the wallets they used, request their own refunds, and verify each refund.
 6. If nobody can complete the outcome proof within seven days after the deadline, anyone can open individual refunds. A pending payout or refund must be verified before retrying its unpaid remainder.
@@ -193,15 +193,16 @@ npm run preflight
 npm run compile
 npm test
 npm run test:links
+npm run test:operator
 npm run typecheck
 npm run build
 npx playwright install chromium
 npm run test:browser -w @ppay/web
 ```
 
-Fifteen contract tests cover encrypted allocation isolation, funding failure, authorization, proof replay, partial transfers, expiry recovery, private collection totals, individual refunds, deadline enforcement and the unresolved-proof window. Four link cryptography tests check credential round-trips, wrong unlock codes, invalid payment IDs and tampered ciphertext. Twenty-five browser tests cover amount and CSV input, protected credential isolation, wallet selection, claim and payment validation, responsive layouts, withdrawal disclosure, public status without unauthorized decryption controls, settlement-feed rendering and provider-outage handling, collection validation, public collection status, documentation search, chapter navigation, internal anchors and responsive documentation layouts. The local FHE tests and browser fixtures are separate from the real testnet evidence above.
+Fifteen contract tests cover encrypted allocation isolation, funding failure, authorization, proof replay, partial transfers, expiry recovery, private collection totals, individual refunds, deadline enforcement and the unresolved-proof window. Four link cryptography tests check credential round-trips, wrong unlock codes, invalid payment IDs and tampered ciphertext. Four operator approval tests cover slow encryption, expired or revoked permissions and wallet changes. Twenty-five browser tests cover amount and CSV input, protected credential isolation, wallet selection, claim and payment validation, responsive layouts, withdrawal disclosure, public status without unauthorized decryption controls, settlement-feed rendering and provider-outage handling, collection validation, public collection status, documentation search, chapter navigation, internal anchors and responsive documentation layouts. The local FHE tests and browser fixtures are separate from the real testnet evidence above.
 
-[GitHub CI](https://github.com/Mrgtee/ppay/actions) runs the contract, cryptography, TypeScript, build and browser checks. See [network integration](docs/integration.md) for testnet configuration and preflight details.
+[GitHub CI](https://github.com/Mrgtee/ppay/actions) runs the contract, cryptography, operator approval, TypeScript, build and browser checks. See [network integration](docs/integration.md) for testnet configuration and preflight details.
 
 ### Project structure
 
@@ -214,6 +215,10 @@ Fifteen contract tests cover encrypted allocation isolation, funding failure, au
 | `docs`               | Contract design, integration and verification details.                    |
 
 The contract and its events are the source of truth; no application database stores recipients, balances or private claim keys.
+
+### Approval expiry regression
+
+A live rehearsal found that a temporary token operator permission could expire while encryption was running. The application now encrypts first and requests a fresh 15-minute approval using BNB chain time. Both Send and Collect were tested with an intentionally short-lived onchain approval; the old permission had expired, the new approval succeeded, and the actual transfer confirmed. See the [testnet transaction evidence](packages/config/operator-approval-testnet.json) and [regression tests](tests/operator-approval.test.mjs).
 
 ## Path to mainnet
 

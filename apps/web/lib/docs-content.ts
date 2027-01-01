@@ -222,7 +222,7 @@ export const docs: DocPage[] = [
         "Send and claim",
         steps(
           "Open Send, enter a small amount such as 0.10 cUSDC, set an expiry, and select Review payment.",
-          "Confirm Fund and verify. Your wallet may request temporary operator access, funding and verification of the signed result.",
+          "Confirm Fund and verify. Ppay encrypts the amounts, requests fresh 15-minute operator access, then asks you to fund and verify the signed result.",
           "Copy the confirmed claim link. Open it in a separate browser or device using a second testnet wallet.",
           "Reveal the amount, connect the receiving wallet and claim it. Complete settlement verification.",
           "Open Activity or look up the public payment ID to confirm settlement. You can reveal the amount with an authorised wallet.",
@@ -270,7 +270,7 @@ export const docs: DocPage[] = [
           "Connect your BSC testnet wallet and fund it with confidential cUSDC in Wallet.",
           "Open Send, enter a positive amount with up to six decimal places, and choose the claim expiry.",
           "Optionally add a private note or protect the link with a separate unlock code.",
-          "Review the amount and expiry, then select Fund and verify. Approve the operator request if needed and confirm the funding and verification transactions.",
+          "Review the amount and expiry, then select Fund and verify. Approve the fresh 15-minute operator request and confirm the funding and verification transactions.",
           "Wait until funding is verified, then copy the link or share its QR code with the intended recipient.",
         ),
         note(
@@ -449,7 +449,7 @@ export const docs: DocPage[] = [
         steps(
           "Open the shared link. Check the beneficiary address, deadline and collection ID. Confirm the stated goal with the organiser.",
           "Connect your wallet, prepare confidential cUSDC in Wallet and enter the contribution.",
-          "Review and Confirm contribution. Approve temporary operator access if needed and confirm the encrypted transfer.",
+          "Review and Confirm contribution. Approve fresh 15-minute operator access after encryption and confirm the encrypted transfer.",
           "Reveal your own credited total to check the actual amount transferred. You may contribute more than once before the deadline.",
         ),
         p(
@@ -563,7 +563,7 @@ export const docs: DocPage[] = [
         "operators",
         "Wallet signatures and operator access",
         p(
-          "Ppay uses temporary ERC-7984 operator access so an escrow can request encrypted transfers. Review the address and expiry in your wallet. The payment operator can be revoked in Wallet; collection operator access is separate, expires or can be revoked directly through the token. Revoking an operator does not undo confirmed payments.",
+          "Ppay requests fresh 15-minute ERC-7984 operator access after encrypting each funding or contribution input, so a previous permission cannot expire during encryption. Review the address and expiry in your wallet. The payment operator can be revoked in Wallet; collection operator access is separate, expires or can be revoked directly through the token. Revoking an operator does not undo confirmed payments.",
         ),
         p(
           "A wallet connection, decryption signature, operator approval and transaction are different actions. Approve them only for the expected origin and chain. Ppay never needs your wallet’s recovery phrase or private key.",
@@ -1133,7 +1133,7 @@ export const docs: DocPage[] = [
         "tests",
         "Build and test",
         code(
-          "npm run preflight\nnpm run compile\nnpm test\nnpm run test:links\nnpm run typecheck\nnpm run build\nnpx playwright install chromium\nnpm run test:browser -w @ppay/web",
+          "npm run preflight\nnpm run compile\nnpm test\nnpm run test:links\nnpm run test:operator\nnpm run typecheck\nnpm run build\nnpx playwright install chromium\nnpm run test:browser -w @ppay/web",
         ),
         p(
           "Hardhat runs the local FHE test backend. Local tests validate state transitions and access permissions but do not by themselves prove real-network integration. Separate real-testnet scripts exercise both escrows and independent browser wallets, with transaction manifests saved as evidence.",

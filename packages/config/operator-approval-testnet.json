@@ -1,0 +1,31 @@
+{
+  "chainId": 97,
+  "network": "BNB Smart Chain testnet",
+  "asset": "Mock confidential USDC",
+  "origin": "local production build",
+  "scenario": "A real ten-second operator approval expires before FHE encryption completes. The corrected application establishes a fresh fifteen-minute approval before sending the transfer.",
+  "cases": [
+    {
+      "flow": "Collect",
+      "shortLivedApprovalTx": "0x5af1f49eaacde7db0f82a9d5bfa0308c2efff39c3a705baf9b001b8d8ebbac93",
+      "oldExpiry": 1798812589,
+      "refreshedApprovalTx": "0x90d0d721ea26e5e6c9b1b996063e1bed610bb63814ee8209736712579050b2d4",
+      "refreshedApprovalBlockTime": 1798812604,
+      "refreshedExpiry": 1798813500,
+      "oldApprovalExpired": true,
+      "transferTx": "0xc80c2a27a325c9c2c7b76fe30f61216b45eb26a45d2ea081193d6c51cd3302f2",
+      "transferConfirmed": true
+    },
+    {
+      "flow": "Send",
+      "shortLivedApprovalTx": "0x8817cc36fc957b72b508b84fe36d197d9188d459871210153bb785f01cdd2802",
+      "oldExpiry": 1798812598,
+      "refreshedApprovalTx": "0xcd6c9c7450f24ff99b6357e9c0cad653fb79510ea7db58a742936c687b200993",
+      "refreshedApprovalBlockTime": 1798812614,
+      "refreshedExpiry": 1798813509,
+      "oldApprovalExpired": true,
+      "transferTx": "0x06cc8d09c4d66751f9d6fb16321a99b13b1e82447854d893d53e22cde4a8c1c2",
+      "transferConfirmed": true
+    }
+  ]
+}
