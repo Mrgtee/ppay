@@ -74,6 +74,7 @@ export function SiteHeader() {
           <nav aria-label="Main navigation" className="marketing-nav">
             <a href="#how-it-works">How it works</a>
             <a href="#privacy">Privacy</a>
+            <a href="#proof">Public proof</a>
           </nav>
         ) : (
           <nav aria-label="App navigation" className="app-nav">

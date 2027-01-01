@@ -1,14 +1,34 @@
 import Link from "next/link";
 import { LandingMotion } from "../components/landing-motion";
+import { SettlementFeed } from "../components/settlement-feed";
 
 export default function Home() {
   return (
     <LandingMotion>
       <section className="landing-hero">
+        <svg
+          className="payment-paths"
+          viewBox="0 0 1440 740"
+          preserveAspectRatio="xMidYMid slice"
+          aria-hidden="true"
+        >
+          <path d="M-60 148 H240 Q275 148 300 185 L460 348 Q485 374 520 374 H1520" />
+          <path d="M-60 585 H180 Q218 585 245 555 L370 412 Q399 374 440 374 H1520" />
+          <path d="M760 -40 V126 Q760 177 808 205 L1065 350 Q1090 364 1120 364 H1520" />
+          <path
+            className="path-signal"
+            d="M-60 148 H240 Q275 148 300 185 L460 348 Q485 374 520 374 H1520"
+          />
+          <path
+            className="path-signal path-signal-delay"
+            d="M-60 585 H180 Q218 585 245 555 L370 412 Q399 374 440 374 H1520"
+          />
+        </svg>
         <div className="landing-inner hero">
           <div className="hero-copy" data-reveal="hero">
             <div className="hero-kicker">
-              <span className="status-dot" /> Confidential payments on BNB Chain
+              <span className="status-dot" /> Confidential payments / BNB Chain
+              testnet
             </div>
             <h1>
               <span className="headline-line">
@@ -19,8 +39,9 @@ export default function Home() {
               </span>
             </h1>
             <p>
-              Send stablecoins with a link. No need to ask for a wallet address
-              first, and no need to make the amount public.
+              Send stablecoins by link without asking for a wallet address
+              first. Keep the payment amount confidential while settlement stays
+              verifiable.
             </p>
             <div className="hero-actions">
               <Link className="button primary" href="/send">
@@ -70,12 +91,29 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <div className="landing-band">
-        <div className="landing-inner band-copy" data-reveal>
-          <span>For contributor payments, reimbursements and gifts</span>
-          <span>One payment or a whole batch</span>
+      <section className="proof-section" id="proof">
+        <div className="landing-inner">
+          <SettlementFeed />
+          <div className="protocol-strip" aria-label="Technology">
+            <div>
+              <span>01 / ENCRYPTION</span>
+              <strong>Zama FHE</strong>
+            </div>
+            <div>
+              <span>02 / NETWORK</span>
+              <strong>BNB Smart Chain</strong>
+            </div>
+            <div>
+              <span>03 / CONFIDENTIAL ASSET</span>
+              <strong>ERC-7984 cUSDC</strong>
+            </div>
+            <div>
+              <span>04 / VERIFICATION</span>
+              <strong>Sourcify</strong>
+            </div>
+          </div>
         </div>
-      </div>
+      </section>
       <section className="landing-section how-section" id="how-it-works">
         <div className="landing-inner how-layout">
           <div className="section-intro" data-reveal>
@@ -91,9 +129,9 @@ export default function Home() {
               </span>
             </h2>
             <p>
-              Pay contributors at different rates without handing everyone a
-              public pay record. Create a separate link for each person, even if
-              you do not know their wallet address yet.
+              Pay anyone, from a single transfer to a batch of individual
+              allocations. Each person receives a separate link and chooses
+              their own receiving wallet.
             </p>
             <Link href="/send" className="button primary">
               Start a payment <span aria-hidden="true">↗</span>
@@ -133,6 +171,70 @@ export default function Home() {
           </div>
         </div>
       </section>
+      <section className="landing-section product-section" id="product">
+        <div className="landing-inner">
+          <div className="product-head section-intro" data-reveal>
+            <span className="section-index">
+              <span>02</span> Inside Ppay
+            </span>
+            <h2>
+              <span className="headline-line">
+                <span>One payment flow</span>
+              </span>{" "}
+              <span className="headline-line">
+                <span>Two different views</span>
+              </span>
+            </h2>
+            <p>
+              Send and receive without sharing a public record of your payment
+              amount. These screens are from the recorded BNB Smart Chain
+              testnet walkthrough.
+            </p>
+          </div>
+          <div className="product-grid" data-reveal>
+            <figure className="product-frame">
+              <figcaption>
+                <span>01 / SENDER</span>
+                <strong>Send a payment</strong>
+              </figcaption>
+              <img
+                src="/product/send-testnet.webp"
+                alt="Recorded Ppay sender interface showing two individual testnet allocations and their private payment total."
+                width={1280}
+                height={800}
+                loading="lazy"
+              />
+              <p>
+                Set different amounts, choose an expiry and fund the batch once.
+              </p>
+            </figure>
+            <figure className="product-frame recipient-frame">
+              <figcaption>
+                <span>02 / RECIPIENT</span>
+                <strong>Claim your own amount</strong>
+              </figcaption>
+              <img
+                src="/product/claim-testnet.webp"
+                alt="Recorded Ppay recipient interface showing a revealed mock amount and a successful confidential claim."
+                width={1280}
+                height={800}
+                loading="lazy"
+              />
+              <p>
+                Reveal only your allocation and receive it in your own wallet.
+              </p>
+            </figure>
+          </div>
+          <a
+            className="hero-text-link"
+            href="https://youtu.be/5LOUTOlXbMY"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Watch the full walkthrough <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
       <section className="landing-section privacy-section" id="privacy">
         <div className="landing-inner privacy-layout">
           <div className="privacy-visual" data-reveal aria-hidden="true">
@@ -155,7 +257,7 @@ export default function Home() {
           </div>
           <div className="section-intro" data-reveal>
             <span className="section-index">
-              <span>02</span> Privacy, explained
+              <span>03</span> Privacy, explained
             </span>
             <h2>
               <span className="headline-line">
@@ -194,7 +296,7 @@ export default function Home() {
         <div className="landing-inner end-panel" data-reveal>
           <div>
             <span className="section-index">
-              <span>03</span> Try Ppay
+              <span>04</span> Try Ppay
             </span>
             <h2>
               <span className="headline-line">

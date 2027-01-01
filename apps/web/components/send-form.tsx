@@ -30,6 +30,7 @@ import {
 } from "../lib/network";
 import { escrowAbi } from "../lib/escrow-abi";
 import { useWallet } from "./use-wallet";
+import { SettlementFeed } from "./settlement-feed";
 import { DeploymentNotice, Notice, TxLink, WalletButton } from "./ui";
 type Row = { label: string; amount: string };
 type LinkInfo = {
@@ -667,6 +668,7 @@ export default function SendForm() {
             Funding verification publishes one success or failure result, not
             the amounts. Wallet addresses and transaction metadata are public.
           </p>
+          <SettlementFeed compact />
         </aside>
       </div>
     </section>
