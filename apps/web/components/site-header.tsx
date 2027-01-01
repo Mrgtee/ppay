@@ -15,6 +15,7 @@ const appLinks = [
 export function SiteHeader() {
   const pathname = usePathname();
   const landing = pathname === "/";
+  const documentation = pathname === "/docs" || pathname.startsWith("/docs/");
   const claim = pathname.startsWith("/claim/");
   const [hidden, setHidden] = useState(false);
 
@@ -63,7 +64,7 @@ export function SiteHeader() {
     <header
       className={
         "site-header " +
-        (landing ? "marketing-header" : "app-header") +
+        (landing || documentation ? "marketing-header" : "app-header") +
         (hidden ? " header-hidden" : "")
       }
     >
@@ -76,6 +77,24 @@ export function SiteHeader() {
             <a href="#how-it-works">How it works</a>
             <a href="#privacy">Privacy</a>
             <a href="#proof">Public proof</a>
+            <Link href="/docs">Docs</Link>
+          </nav>
+        ) : documentation ? (
+          <nav
+            aria-label="Documentation site navigation"
+            className="marketing-nav"
+          >
+            <Link href="/">Home</Link>
+            <Link href="/docs" aria-current="page">
+              Docs
+            </Link>
+            <a
+              href="https://github.com/Mrgtee/ppay"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Source
+            </a>
           </nav>
         ) : (
           <nav aria-label="App navigation" className="app-nav">
@@ -96,7 +115,7 @@ export function SiteHeader() {
           </nav>
         )}
         <div className="nav-actions">
-          {landing ? (
+          {landing || documentation ? (
             <Link href="/send" className="nav-cta">
               Open app <span aria-hidden="true">↗</span>
             </Link>

@@ -11,6 +11,9 @@ export default function Help() {
             How to pay someone, get paid and understand what the blockchain can
             see.
           </p>
+          <Link className="text-link" href="/docs">
+            Read the complete documentation ↗
+          </Link>
         </div>
       </div>
       <div className="panel">

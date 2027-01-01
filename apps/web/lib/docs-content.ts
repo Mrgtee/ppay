@@ -5,7 +5,8 @@ export type DocBlock =
   | { kind: "table"; columns: string[]; rows: string[][] }
   | { kind: "note"; title: string; text: string; tone: "info" | "warning" }
   | { kind: "links"; links: DocLink[] }
-  | { kind: "code"; text: string };
+  | { kind: "code"; text: string }
+  | { kind: "flow"; items: { title: string; description: string }[] };
 type DocSection = { id: string; title: string; blocks: DocBlock[] };
 export type DocPage = {
   slug: string;
@@ -29,6 +30,9 @@ const note = (
 ): DocBlock => ({ kind: "note", title, text, tone });
 const links = (...links: DocLink[]): DocBlock => ({ kind: "links", links });
 const code = (text: string): DocBlock => ({ kind: "code", text });
+const flow = (
+  ...items: { title: string; description: string }[]
+): DocBlock => ({ kind: "flow", items });
 const section = (
   id: string,
   title: string,
@@ -66,6 +70,40 @@ export const docs: DocPage[] = [
           "Current release",
           "Ppay runs on BNB Smart Chain testnet. All funds are mock tokens with no monetary value. The contracts are source-verified, but this is not an audited service for real funds.",
         ),
+      ),
+      section(
+        "available",
+        "What is available today",
+        table(
+          ["Item", "Current release"],
+          [
+            ["Network", "BNB Smart Chain testnet · chain ID 97"],
+            ["Asset", "cUSDCMock (ERC-7984), backed by ordinary mock USDC"],
+            ["Cryptography", "Zama FHE, access control and signed KMS results"],
+            [
+              "Send",
+              "Single and batch claim links, protected links, expiry recovery",
+            ],
+            [
+              "Collect",
+              "Encrypted target, contributions, proof-gated payout and independent refunds",
+            ],
+            [
+              "Verification",
+              "Two deployed escrows with exact Sourcify bytecode matches",
+            ],
+            [
+              "Service charge",
+              "None on the current testnet build; wallets pay testnet gas",
+            ],
+          ],
+        ),
+        links({
+          title: "View deployed contracts and transactions",
+          href: "/docs/contracts",
+          description:
+            "Read independently verifiable testnet evidence, not simulated balances.",
+        }),
       ),
       section(
         "two-ways",
@@ -673,6 +711,24 @@ export const docs: DocPage[] = [
       section(
         "send",
         "Send: from encrypted input to claim",
+        flow(
+          {
+            title: "Sender browser",
+            description: "Encrypt amounts and generate claim authorities",
+          },
+          {
+            title: "PpayEscrow",
+            description: "Validate encrypted inputs and fund allocations",
+          },
+          {
+            title: "Zama proof",
+            description: "Verify funding and transfer completion",
+          },
+          {
+            title: "Recipient",
+            description: "Claim to own wallet; reveal authorised amount",
+          },
+        ),
         steps(
           "The browser creates separate claim-authority keys and encrypted amount inputs bound to the escrow and sender.",
           "PpayEscrow validates inputs using FHE.fromExternal, checks bounds and adds the requested batch total using a wider encrypted integer.",
@@ -695,6 +751,21 @@ export const docs: DocPage[] = [
       section(
         "collect",
         "Collect: encrypted conditional funding",
+        flow(
+          { title: "Contributors", description: "Submit encrypted amounts" },
+          {
+            title: "PpayCollect",
+            description: "Credit actual transfers and sum privately",
+          },
+          {
+            title: "Fixed deadline",
+            description: "Compare target and sum; verify signed decision",
+          },
+          {
+            title: "Outcome",
+            description: "Beneficiary payout or individual refunds",
+          },
+        ),
         steps(
           "The beneficiary creates the collection with an encrypted target and public deadline; ID is derived from its address and salt.",
           "Each contribution checks input validity and capacity, requests an ERC-7984 transfer and adds the actual encrypted return to private credit and aggregate.",

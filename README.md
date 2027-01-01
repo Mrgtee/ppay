@@ -2,7 +2,7 @@
 
 **Send and collect privately**
 
-[Live app](https://www.ppay.fun) · [Watch the walkthrough](https://youtu.be/5LOUTOlXbMY) · [Ppay on X](https://x.com/ppaybnb) · [Verified payment contract](https://repo.sourcify.dev/97/0x8E2eBBD406127B76FfE61bb2624a2d536a5697FE) · [Testnet evidence](#testnet-evidence)
+[Live app](https://www.ppay.fun) · [Documentation](https://www.ppay.fun/docs) · [Watch the walkthrough](https://youtu.be/5LOUTOlXbMY) · [Ppay on X](https://x.com/ppaybnb) · [Verified payment contract](https://repo.sourcify.dev/97/0x8E2eBBD406127B76FfE61bb2624a2d536a5697FE) · [Testnet evidence](#testnet-evidence)
 
 Ppay is a decentralised stablecoin payment application for sending and collecting funds without exposing individual payment amounts on a public blockchain.
 
@@ -13,6 +13,10 @@ Ppay is a decentralised stablecoin payment application for sending and collectin
 Both flows use Zama's fully homomorphic encryption (FHE) to compute over encrypted data rather than hiding plaintext values in the interface. The blockchain records transactions and enforceable outcomes, without making the individual amounts public.
 
 Built for the **Zama Confidential Onchain Finance** track of the BNB Chain Privacy Hackathon. Ppay runs on BNB Smart Chain testnet with mock USDC. No real money is required.
+
+## Documentation
+
+The [documentation hub](https://www.ppay.fun/docs) explains Ppay step by step, with user guides for Send, Claim, Collect and Wallet; confidentiality and protocol architecture; contract addresses and evidence; risks, fees, local setup and troubleshooting. It is searchable, works on mobile and is maintained in the application source at `apps/web/lib/docs-content.ts`.
 
 ## Try Ppay
 

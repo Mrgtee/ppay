@@ -352,7 +352,7 @@ export default function Home() {
                 </span>
               </div>
             </div>
-            <Link href="/help" className="hero-text-link">
+            <Link href="/docs/privacy" className="hero-text-link">
               See who can reveal an amount <span aria-hidden="true">↗</span>
             </Link>
           </div>

@@ -40,6 +40,7 @@ export default async function Layout({
             </p>
           </div>
           <nav className="footer-links" aria-label="Project links">
+            <Link href="/docs">Documentation</Link>
             <Link href="/help">Privacy &amp; help</Link>
             <a
               href="https://youtu.be/5LOUTOlXbMY"

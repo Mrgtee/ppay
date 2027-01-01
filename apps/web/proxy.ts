@@ -52,5 +52,14 @@ export function proxy(request: NextRequest) {
   return response;
 }
 export const config = {
-  matcher: ["/", "/send", "/wallet", "/activity", "/help", "/claim/:path*"],
+  matcher: [
+    "/",
+    "/send",
+    "/wallet",
+    "/activity",
+    "/help",
+    "/claim/:path*",
+    "/collect/:path*",
+    "/docs/:path*",
+  ],
 };
