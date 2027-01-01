@@ -3,6 +3,8 @@ import { test, expect } from "@playwright/test";
 const routes = [
   "/",
   "/send",
+  "/collect",
+  "/collect/invalid",
   "/wallet",
   "/activity",
   "/help",
@@ -222,7 +224,7 @@ test("public landing and payment workspace have separate navigation", async ({
   await page.goto("/");
   const header = page.locator("header");
   await expect(header.getByRole("link", { name: "Open app" })).toBeVisible();
-  for (const name of ["Send", "Activity", "Wallet"]) {
+  for (const name of ["Send", "Collect", "Activity", "Wallet"]) {
     await expect(header.getByRole("link", { name, exact: true })).toHaveCount(
       0,
     );
@@ -484,4 +486,88 @@ test("settlement feed does not fabricate rows during a provider outage", async (
   await expect(
     feed.getByRole("link", { name: "Verified contract" }),
   ).toBeVisible();
+});
+
+test("collection creation reviews a confidential target without a wallet", async ({
+  page,
+}) => {
+  await page.goto("/collect");
+  await page.getByLabel("Funding target (cUSDC)").fill("0");
+  await page.getByRole("button", { name: "Review collection" }).click();
+  await expect(
+    page.getByRole("alert").filter({ hasText: "positive amount" }),
+  ).toContainText("positive amount");
+  await page.getByLabel("Funding target (cUSDC)").fill("20.50");
+  await page.getByLabel("Funding window").selectOption("300");
+  await page.getByRole("button", { name: "Review collection" }).click();
+  await expect(page.getByText("20.50 cUSDC target")).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Create encrypted collection" }),
+  ).toBeDisabled();
+  await page.getByLabel("Collection link or ID").fill("invalid");
+  await page.getByRole("button", { name: "Open collection" }).click();
+  await expect(
+    page.getByRole("alert").filter({ hasText: "full collection ID" }),
+  ).toContainText("full collection ID");
+});
+
+test("public collection view reveals no individual amounts or private controls", async ({
+  page,
+}) => {
+  const { encodeFunctionResult, toFunctionSelector } = await import("viem");
+  const { collectAbi } = await import("../lib/collect-abi");
+  const id =
+    "0x428419e739b96356f445de5df786dd9e5d42ba84e736408e8c3b7c3a5c48b041";
+  if (process.env.PPAY_LIVE_PROOF !== "1") {
+    const handle = ("0x" + "22".repeat(32)) as `0x${string}`;
+    const selector = toFunctionSelector("getCollection(bytes32)");
+    await page.route("https://bsc-testnet.bnbchain.org/**", async (route) => {
+      const rpc = route.request().postDataJSON();
+      if (
+        rpc?.method !== "eth_call" ||
+        rpc.params?.[0]?.data?.slice(0, 10) !== selector
+      )
+        return route.continue();
+      await route.fulfill({
+        json: {
+          jsonrpc: "2.0",
+          id: rpc.id,
+          result: encodeFunctionResult({
+            abi: collectAbi,
+            functionName: "getCollection",
+            result: [
+              "0x1111111111111111111111111111111111111111",
+              1798805811n,
+              7,
+              handle,
+              handle,
+              handle,
+              handle,
+              1,
+            ],
+          }),
+        },
+        headers: { "access-control-allow-origin": "*" },
+      });
+    });
+  }
+  await page.goto("/collect");
+  await page.getByLabel("Collection link or ID").fill(id);
+  await page.getByRole("button", { name: "Open collection" }).click();
+  await expect(page).toHaveURL(new RegExp(id + "$"));
+  await expect(
+    page.getByText("The beneficiary’s payout has been verified onchain."),
+  ).toBeVisible({ timeout: 30000 });
+  await expect(page.getByRole("button", { name: "Reveal target" })).toHaveCount(
+    0,
+  );
+  await expect(
+    page.getByRole("button", { name: "Reveal with wallet" }),
+  ).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Withdraw pool" })).toHaveCount(
+    0,
+  );
+  await expect(
+    page.locator(".collect-private").getByText("••••••", { exact: false }),
+  ).toHaveCount(2);
 });

@@ -143,16 +143,15 @@ A three-row funding transaction used 1,823,703 gas before proof finalization. Fi
 
 Two real collections used separate contributor wallets. The successful pool had a synthetic 0.60 cUSDC target, with contributions of 0.20 and 0.50 cUSDC; the beneficiary received 0.70 cUSDC. The unsuccessful pool had a 2.00 cUSDC target, with contributions of 0.10 and 0.20 cUSDC, both returned to their original wallets. The script verified each actual credited amount and final wallet balances. Cross-contributor and premature beneficiary decryption were denied.
 
-| Action | Public proof |
-| --- | --- |
-| Successful collection | [Inspect collection](https://www.ppay.fun/collect/0x428419e739b96356f445de5df786dd9e5d42ba84e736408e8c3b7c3a5c48b041) · [KMS outcome](https://testnet.bscscan.com/tx/0x12d16b40d1b8aa1b3404ff23ca2dab31d0a397e5cfecb3088ab3ca3c7f5de6ce) |
-| Aggregate payout | [Verified payout](https://testnet.bscscan.com/tx/0xb312d5fd3131c978113cdb761f15fe41e4f8b14666763eb1c5eddfe9487fc8ae) |
+| Action                  | Public proof                                                                                                                                                                                                                             |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Successful collection   | [Inspect collection](https://www.ppay.fun/collect/0x428419e739b96356f445de5df786dd9e5d42ba84e736408e8c3b7c3a5c48b041) · [KMS outcome](https://testnet.bscscan.com/tx/0x12d16b40d1b8aa1b3404ff23ca2dab31d0a397e5cfecb3088ab3ca3c7f5de6ce) |
+| Aggregate payout        | [Verified payout](https://testnet.bscscan.com/tx/0xb312d5fd3131c978113cdb761f15fe41e4f8b14666763eb1c5eddfe9487fc8ae)                                                                                                                     |
 | Unsuccessful collection | [Inspect collection](https://www.ppay.fun/collect/0xb300253cfe2032d4b8f4fb514eddb043376aaa6fb4df4872df0dd79ec29aa181) · [KMS outcome](https://testnet.bscscan.com/tx/0x82b9a185630cae18001aa7d6161583bbe8f41510c243385fd5dbc7d12fe37607) |
-| Individual refund A | [Verified refund](https://testnet.bscscan.com/tx/0x89ff95a1d862f04d39ba590bf34cdf6f7b84610141b0d63749c90687d3b279ac) |
-| Individual refund B | [Verified refund](https://testnet.bscscan.com/tx/0x4e100e58db0696b03a94c360a6fe7f9d6901cbce9df65484d9809c8280b9a61b) |
+| Individual refund A     | [Verified refund](https://testnet.bscscan.com/tx/0x89ff95a1d862f04d39ba590bf34cdf6f7b84610141b0d63749c90687d3b279ac)                                                                                                                     |
+| Individual refund B     | [Verified refund](https://testnet.bscscan.com/tx/0x4e100e58db0696b03a94c360a6fe7f9d6901cbce9df65484d9809c8280b9a61b)                                                                                                                     |
 
 The [collection deployment](packages/config/collect-bsc-testnet.json) and [testnet rehearsal](packages/config/collect-rehearsal-testnet.json) contain all 19 confirmed testnet transactions, including operator approvals and gas funding. The synthetic figures are disclosed here for reproducibility, not by the confidential onchain transfers. The walkthrough linked above covers Send and Claim; Collect can be tested directly from the application and these proofs.
-
 
 ## Run locally
 
