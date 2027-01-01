@@ -20,10 +20,8 @@ import {
   errorText,
   getWallet,
   money,
-  TOKEN,
-  tokenAbi,
+  prepareTokenTransfer,
   verifyResult,
-  waitForTx,
 } from "../lib/network";
 import { Notice, TxLink, WalletButton } from "./ui";
 import { useWallet } from "./use-wallet";
@@ -220,36 +218,35 @@ function CollectionWorkspace({ id }: { id: Hex }) {
       const current = await collectionState(id);
       if (current[2] !== 1 || (await client.getBlock()).timestamp >= current[1])
         throw Error("This collection is closed.");
-      const operator = await client.readContract({
-        address: TOKEN,
-        abi: tokenAbi,
-        functionName: "isOperator",
-        args: [wallet.address, COLLECT],
-      });
-      if (!operator) {
-        if (!wallet.isCurrent())
-          throw Error("Your wallet changed before approval.");
-        setMessage(
-          "Approve the collection contract as a cUSDC operator for 15 minutes.",
-        );
-        const op = await wc.writeContract({
-          account: wallet.address,
-          chain: wc.chain,
-          address: TOKEN,
-          abi: tokenAbi,
-          functionName: "setOperator",
-          args: [COLLECT, Number((await client.getBlock()).timestamp) + 900],
-        });
-        await waitForTx(op);
-      }
       setMessage("Encrypting the contribution in your browser.");
-      const encrypted = await encryptCollectionValue(wc, wallet.address, value);
-      if (!wallet.isCurrent())
-        throw Error("Your wallet changed before the contribution.");
+      const account = wallet.address;
+      const encrypted = await prepareTokenTransfer(
+        account,
+        COLLECT,
+        wallet.isCurrent,
+        async () => {
+          const prepared = await encryptCollectionValue(wc, account, value);
+          if ((await client.getBlock()).timestamp >= current[1])
+            throw Error(
+              "This collection passed its deadline during encryption.",
+            );
+          return prepared;
+        },
+        () =>
+          setMessage(
+            "Approve the collection contract as a cUSDC operator for 15 minutes.",
+          ),
+      );
+      const latest = await collectionState(id);
+      if (latest[2] !== 1 || (await client.getBlock()).timestamp >= latest[1])
+        throw Error(
+          "This collection is closed. No contribution was submitted.",
+        );
+      const transferWallet = await getWallet(account);
       setMessage("Confirm the encrypted contribution in your wallet.");
-      const hash = await wc.writeContract({
-        account: wallet.address,
-        chain: wc.chain,
+      const hash = await transferWallet.writeContract({
+        account,
+        chain: transferWallet.chain,
         address: COLLECT,
         abi: collectAbi,
         functionName: "contribute",

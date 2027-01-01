@@ -18,6 +18,7 @@
     "typecheck": "npm run typecheck -w @ppay/web",
     "sync:abi": "node scripts/sync-abi.mjs",
     "test:links": "node --experimental-strip-types --test tests/link-crypto.test.mjs",
+    "test:operator": "node --experimental-strip-types --test tests/operator-approval.test.mjs",
     "format": "prettier --write apps/web/app apps/web/components apps/web/lib/network.ts apps/web/lib/link-crypto.ts apps/web/lib/csv.ts apps/web/next.config.ts apps/web/proxy.ts apps/web/playwright.config.ts apps/web/tests scripts tests"
   },
   "overrides": {

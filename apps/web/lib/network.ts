@@ -15,6 +15,7 @@ import { bscTestnet } from "viem/chains";
 import { privateKeyToAccount } from "viem/accounts";
 import { deployment } from "./deployment";
 import { escrowAbi } from "./escrow-abi";
+import { prepareEncryptedTransfer } from "./operator-approval";
 
 export const RPC =
   process.env.NEXT_PUBLIC_BSC_RPC || "https://bsc-testnet.bnbchain.org";
@@ -158,6 +159,44 @@ export async function waitForTx(hash: Hex) {
     throw Error("The transaction reverted. No confirmation was recorded.");
   return receipt;
 }
+export async function prepareTokenTransfer<T>(
+  account: Address,
+  operator: Address,
+  isCurrent: () => boolean,
+  encrypt: () => Promise<T>,
+  onApproval: () => void,
+) {
+  return prepareEncryptedTransfer({
+    encrypt,
+    assertCurrent: () => {
+      if (!isCurrent())
+        throw Error(
+          "Your connected wallet changed. Review the transfer again.",
+        );
+    },
+    chainTimestamp: async () => (await client.getBlock()).timestamp,
+    approve: async (until) => {
+      onApproval();
+      const wc = await getWallet(account);
+      const hash = await wc.writeContract({
+        account,
+        chain: wc.chain,
+        address: TOKEN,
+        abi: tokenAbi,
+        functionName: "setOperator",
+        args: [operator, until],
+      });
+      await waitForTx(hash);
+    },
+    isApproved: () =>
+      client.readContract({
+        address: TOKEN,
+        abi: tokenAbi,
+        functionName: "isOperator",
+        args: [account, operator],
+      }),
+  });
+}
 export async function verifyResult(wallet: WalletClient, check: Hex) {
   const sdk = await getSdk(wallet);
   try {
@@ -193,6 +232,13 @@ export function errorText(error: unknown) {
   if (error && typeof error === "object") {
     if ("code" in error && error.code === 4001)
       return "You declined the wallet request. Nothing new was confirmed.";
+    const reason = [
+      error instanceof Error ? error.message : "",
+      "shortMessage" in error ? String(error.shortMessage) : "",
+      "details" in error ? String(error.details) : "",
+    ].join(" ");
+    if (/ERC7984UnauthorizedSpender|0x79f2cb38/i.test(reason))
+      return "The temporary token approval expired or was revoked. Review the transfer and confirm again.";
     if ("shortMessage" in error && typeof error.shortMessage === "string")
       return error.shortMessage.slice(0, 180);
     if (error instanceof Error)

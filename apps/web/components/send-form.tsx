@@ -22,6 +22,7 @@ import {
   getSdk,
   getWallet,
   money,
+  prepareTokenTransfer,
   requireEscrow,
   TOKEN,
   tokenAbi,
@@ -177,13 +178,14 @@ export default function SendForm() {
   }
   async function fund() {
     if (!wallet.address || busy || pending) return;
+    const account = wallet.address;
     setBusy(true);
     setError("");
     setMessage("");
     setLinks([]);
     try {
       const address = requireEscrow(),
-        wc = await getWallet(wallet.address);
+        wc = await getWallet(account);
       const amounts = rows.map((r) => amountUnits(r.amount));
       const sum = amounts.reduce((a, b) => a + b, 0n);
       if (balance !== undefined && balance < sum)
@@ -194,7 +196,7 @@ export default function SendForm() {
       const batch = keccak256(
         encodeAbiParameters(
           [{ type: "address" }, { type: "bytes32" }],
-          [wallet.address, salt],
+          [account, salt],
         ),
       );
       const newLinks = await Promise.all(
@@ -215,38 +217,31 @@ export default function SendForm() {
           };
         }),
       );
-      const operator = await client.readContract({
-        address: TOKEN,
-        abi: tokenAbi,
-        functionName: "isOperator",
-        args: [wallet.address, address],
-      });
-      if (!operator) {
-        setMessage("Approve Ppay as a token operator for 15 minutes.");
-        const op = await wc.writeContract({
-          account: wallet.address,
-          chain: wc.chain,
-          address: TOKEN,
-          abi: tokenAbi,
-          functionName: "setOperator",
-          args: [address, Math.floor(Date.now() / 1000) + 900],
-        });
-        await waitForTx(op);
-      }
       setMessage("Encrypting the payment amounts in your browser…");
       const sdk = await getSdk(wc);
       try {
-        const encrypted = await sdk.encrypt({
-          values: amounts.map((value) => ({ value, type: "euint64" as const })),
-          contractAddress: address,
-          userAddress: wallet.address,
-        });
+        const encrypted = await prepareTokenTransfer(
+          account,
+          address,
+          wallet.isCurrent,
+          () =>
+            sdk.encrypt({
+              values: amounts.map((value) => ({
+                value,
+                type: "euint64" as const,
+              })),
+              contractAddress: address,
+              userAddress: account,
+            }),
+          () => setMessage("Approve Ppay as a token operator for 15 minutes."),
+        );
+        const transferWallet = await getWallet(account);
         const expiry =
           (await client.getBlock()).timestamp + BigInt(expirySeconds);
         setMessage("Confirm the confidential batch in your wallet.");
-        const hash = await wc.writeContract({
-          account: wallet.address,
-          chain: wc.chain,
+        const hash = await transferWallet.writeContract({
+          account,
+          chain: transferWallet.chain,
           address,
           abi: escrowAbi,
           functionName: "createBatch",
@@ -525,10 +520,10 @@ export default function SendForm() {
                 You will fund {rows.length}{" "}
                 {rows.length === 1 ? "link" : "links"} for{" "}
                 {total === undefined ? "—" : money(total)} cUSDC. Wallet network
-                fees are separate. Ppay may ask for a temporary operator
-                approval, funding and proof verification. The amounts are
-                encrypted before funding; the public proof only confirms whether
-                funding succeeded.
+                fees are separate. Ppay encrypts the amounts first, then
+                requests a fresh 15-minute operator approval, funding and proof
+                verification; the public proof only confirms whether funding
+                succeeded.
               </p>
               <button
                 className="button primary full"
