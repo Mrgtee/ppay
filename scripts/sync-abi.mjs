@@ -13,3 +13,29 @@ await writeFile(
     JSON.stringify(artifact.abi, null, 2) +
     " as const;\n",
 );
+
+const collectArtifact = JSON.parse(
+  await readFile(
+    new URL(
+      "../packages/contracts/artifacts/contracts/PpayCollect.sol/PpayCollect.json",
+      import.meta.url,
+    ),
+  ),
+);
+await writeFile(
+  new URL("../apps/web/lib/collect-abi.ts", import.meta.url),
+  "// Generated from PpayCollect.sol.\nexport const collectAbi = " +
+    JSON.stringify(collectArtifact.abi, null, 2) +
+    " as const;\n",
+);
+const collectDeployment = JSON.parse(
+  await readFile(
+    new URL("../packages/config/collect-bsc-testnet.json", import.meta.url),
+  ),
+);
+await writeFile(
+  new URL("../apps/web/lib/collect-deployment.ts", import.meta.url),
+  "// Verified BSC testnet collection deployment.\nexport const collectDeployment = " +
+    JSON.stringify(collectDeployment, null, 2) +
+    " as const;\n",
+);

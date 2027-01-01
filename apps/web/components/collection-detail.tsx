@@ -227,6 +227,8 @@ function CollectionWorkspace({ id }: { id: Hex }) {
         args: [wallet.address, COLLECT],
       });
       if (!operator) {
+        if (!wallet.isCurrent())
+          throw Error("Your wallet changed before approval.");
         setMessage(
           "Approve the collection contract as a cUSDC operator for 15 minutes.",
         );
@@ -305,6 +307,8 @@ function CollectionWorkspace({ id }: { id: Hex }) {
             args: [id, wallet.address, p[5], result.value, result.proof],
           });
       } else {
+        if (!wallet.isCurrent())
+          throw Error("Your wallet changed before settlement.");
         hash = await wc.writeContract({
           ...base,
           functionName: action,
@@ -406,7 +410,7 @@ function CollectionWorkspace({ id }: { id: Hex }) {
             <h2>Collection overview</h2>
             <div className="collect-facts">
               <div>
-                <span>Funding deadline</span>
+                <span>Funding deadline (local time)</span>
                 <strong>
                   {new Date(Number(state[1]) * 1000).toLocaleString()}
                 </strong>
@@ -420,6 +424,14 @@ function CollectionWorkspace({ id }: { id: Hex }) {
                 <strong className="break-id">{id}</strong>
               </div>
             </div>
+            <a
+              className="text-link small"
+              href={"https://testnet.bscscan.com/address/" + COLLECT}
+              target="_blank"
+              rel="noreferrer"
+            >
+              View collection contract on BscScan ↗
+            </a>
             <div className="collect-private">
               <span>Funding target</span>
               <strong>

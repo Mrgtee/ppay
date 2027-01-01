@@ -110,10 +110,14 @@ function CollectWorkspace() {
         timeout: 30000,
       });
       if (receipt.status === "success") {
-        localStorage.removeItem(storageKey);
+        try {
+          localStorage.removeItem(storageKey);
+        } catch {}
         router.push("/collect/" + pendingId);
       } else {
-        localStorage.removeItem(storageKey);
+        try {
+          localStorage.removeItem(storageKey);
+        } catch {}
         setPendingId(undefined);
         setTx(undefined);
         throw Error(
@@ -196,8 +200,8 @@ function CollectWorkspace() {
           <span className="eyebrow">Ppay Collect · BNB testnet</span>
           <h1>Collect together, privately</h1>
           <p>
-            Set a confidential target, share one link and let the contract
-            settle at the deadline.
+            Set a confidential target, share one link and resolve the pool after
+            the deadline.
           </p>
         </div>
         <WalletButton />
@@ -397,6 +401,43 @@ function CollectWorkspace() {
             Load older collections
           </button>
         )}
+      </div>
+      <div className="panel collect-evidence">
+        <span className="eyebrow">03 / Public proof</span>
+        <h2>Inspect completed testnet collections</h2>
+        <p>
+          No wallet or decryption request is needed to verify their onchain
+          outcome. These are real mock-token transactions.
+        </p>
+        <div className="collect-outcomes">
+          <div>
+            <span>TARGET REACHED</span>
+            <strong>Verified pool payout</strong>
+            <p>
+              Two separate contributors. One encrypted aggregate released to the
+              beneficiary.
+            </p>
+            <Link
+              className="text-link"
+              href="/collect/0x428419e739b96356f445de5df786dd9e5d42ba84e736408e8c3b7c3a5c48b041"
+            >
+              Inspect collection ↗
+            </Link>
+          </div>
+          <div>
+            <span>TARGET MISSED</span>
+            <strong>Verified individual refunds</strong>
+            <p>
+              Two contributing wallets recovered their own credited amounts.
+            </p>
+            <Link
+              className="text-link"
+              href="/collect/0xb300253cfe2032d4b8f4fb514eddb043376aaa6fb4df4872df0dd79ec29aa181"
+            >
+              Inspect collection ↗
+            </Link>
+          </div>
+        </div>
       </div>
     </section>
   );
