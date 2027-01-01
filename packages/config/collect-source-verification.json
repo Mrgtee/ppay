@@ -1,0 +1,16 @@
+{
+  "service": "Sourcify",
+  "chainId": 97,
+  "address": "0x3816b8B383E191C23c321cD7755dAd69B6B32aBa",
+  "verificationId": "0d0d46e2-a3f8-4fd0-8dc0-82228d660da0",
+  "contract": {
+    "match": "exact_match",
+    "creationMatch": "exact_match",
+    "runtimeMatch": "exact_match",
+    "chainId": "97",
+    "address": "0x3816b8B383E191C23c321cD7755dAd69B6B32aBa",
+    "verifiedAt": "2027-01-01T12:15:40Z",
+    "matchId": "64878103"
+  },
+  "url": "https://repo.sourcify.dev/97/0x3816b8B383E191C23c321cD7755dAd69B6B32aBa"
+}
