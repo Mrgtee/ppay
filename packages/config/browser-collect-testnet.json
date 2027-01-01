@@ -1,0 +1,43 @@
+{
+  "chainId": 97,
+  "contract": "0x3816b8B383E191C23c321cD7755dAd69B6B32aBa",
+  "origin": "local production build",
+  "transactions": [
+    {
+      "sender": "0xDE07cc401609Ea391019d0A6F31d19BD3bFf5b35",
+      "hash": "0x0345d13e5d2b01c2da3413ad28226d41ccf7daf8c8933aabe2a14ff4d4795213"
+    },
+    {
+      "sender": "0x38aF467a21Dc7F9E2d1Cf2Df0a8DAC04faAC4b3C",
+      "hash": "0x7f0a719e08e23e6b09b7d2485490189cb8a723bafb7f095a0f52cbb9280ba9b2"
+    },
+    {
+      "sender": "0x603D93B42e7B584d5d086A2A253873e902beC2C4",
+      "hash": "0x6fc6d4e1e4991eff150d1d4f421ea8d304bb8266e822ac238b93ac0498bf0fd3"
+    },
+    {
+      "sender": "0xDE07cc401609Ea391019d0A6F31d19BD3bFf5b35",
+      "hash": "0xd0e2d5326b300368f1d185907cd8f5463299dbf7fd4c07a5eefc9c2e02ec02aa"
+    },
+    {
+      "sender": "0xDE07cc401609Ea391019d0A6F31d19BD3bFf5b35",
+      "hash": "0x3ed82e38d60fdb0955bb7cd1b32f0b812334d110d6ef41e396f144b847dcff36"
+    },
+    {
+      "sender": "0xDE07cc401609Ea391019d0A6F31d19BD3bFf5b35",
+      "hash": "0x7221242cec499fe75b1a5366e61b0aa8ea8a2ce0489de4c190fe7ef8ada9c661"
+    },
+    {
+      "sender": "0xDE07cc401609Ea391019d0A6F31d19BD3bFf5b35",
+      "hash": "0x4af053f328a7ce4a39f1e72a17a4fc840d508cabd426c6f4ca3a480e884b747e"
+    }
+  ],
+  "checks": {
+    "creatorAndIndependentContributors": true,
+    "successfulPayoutThroughBrowser": true,
+    "independentRefundViews": true,
+    "onchainHistory": true,
+    "confirmedTransactions": true
+  },
+  "collection": "0x08c8b011a5d662d7f2b48c653c6a29c6e35431856f9252939cb8c60c5d45eb2b"
+}

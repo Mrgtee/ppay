@@ -153,6 +153,8 @@ Two real collections used separate contributor wallets. The successful pool had 
 
 The [collection deployment](packages/config/collect-bsc-testnet.json) and [testnet rehearsal](packages/config/collect-rehearsal-testnet.json) contain all 19 confirmed testnet transactions, including operator approvals and gas funding. The synthetic figures are disclosed here for reproducibility, not by the confidential onchain transfers. The walkthrough linked above covers Send and Claim; Collect can be tested directly from the application and these proofs.
 
+A separate real-wallet browser rehearsal created a 0.08 cUSDC target through Ppay, accepted 0.03 and 0.07 cUSDC from independent browser sessions, closed the collection after its deadline and verified a 0.10 cUSDC payout. Both contributing wallets also opened the unsuccessful collection and confirmed their own refunded status; the organiser located its collection in onchain history. See the [browser rehearsal evidence](packages/config/browser-collect-testnet.json) and [verified payout](https://testnet.bscscan.com/tx/0x4af053f328a7ce4a39f1e72a17a4fc840d508cabd426c6f4ca3a480e884b747e).
+
 ## Run locally
 
 Requirements: Node.js 22 or later (developed with Node 24), npm and internet access to BSC testnet and Zama's relayer. To send or claim you also need a compatible testnet wallet.
